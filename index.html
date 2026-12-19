@@ -543,8 +543,8 @@
           <input type="text" id="ansMonth" placeholder="e.g. March" autocomplete="off" maxlength="16">
         </div>
         <div>
-          <label for="ansShow">MOM&rsquo;S FAVORITE SHOW</label>
-          <input type="text" id="ansShow" placeholder="e.g. Friends" autocomplete="off" maxlength="16">
+          <label for="ansShow">MOM&rsquo;S FAVORITE MOVIE</label>
+          <input type="text" id="ansShow" placeholder="e.g. Tarzan" autocomplete="off" maxlength="16">
         </div>
         <div>
           <label for="ansSong">DAD&rsquo;S FAVORITE SONG</label>
@@ -855,6 +855,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var $ = function(id){ return document.getElementById(id); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ================= party config (pre-fill before sharing!) =================
+     Fill these in before the party so guests can jump straight in.
+     Leave secret as null until you're ready to set "boy" or "girl". */
+  var PARTY_CONFIG = {
+    secret: "girl",           // "boy" | "girl"
+    firstName: "Helen",       // 3-10 letters
+    middleName: "Rose",       // placeholder (3-10 letters) — swap anytime!
+    birthMonth: "June",       // expected month
+    momShow: "Tarzan",        // Mom's favorite movie (3-10 letters)
+    dadSong: "Reptilia",      // Dad's favorite song (by The Strokes)
+    nameShortlist: "Noah",    // extra baby names shown in the terminal
+    dueDate: "June 26, 2027"  // shown in the family walk
+  };
+
   /* ================= state ================= */
   var secret = null;            // "boy" | "girl"
   var answers = ["","","","",""];  // normalized passwords
@@ -882,8 +896,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       title:"Guess the middle name.", req:"WHAT IS THE BABY'S MIDDLE NAME?" },
     { label:"MONTH THEY'RE BORN",   file:"BIRTH_MONTH.DAT", bank:"months",
       title:"Guess the month they're born.", req:"IN WHAT MONTH WILL THE BABY BE BORN?" },
-    { label:"MOM'S FAVORITE SHOW",  file:"MOM_SHOW.DAT", bank:"shows",
-      title:"Guess Mom's favorite show.", req:"WHAT IS MOM'S FAVORITE SHOW?" },
+    { label:"MOM'S FAVORITE MOVIE", file:"MOM_MOVIE.DAT", bank:"shows",
+      title:"Guess Mom's favorite movie.", req:"WHAT IS MOM'S FAVORITE MOVIE?" },
     { label:"DAD'S FAVORITE SONG",  file:"DAD_SONG.DAT", bank:"songs",
       title:"Guess Dad's favorite song.", req:"WHAT IS DAD'S FAVORITE SONG?" }
   ];
@@ -3818,6 +3832,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     this.hidden = true;
     connectToHost();
   });
+
+  /* Pre-fill setup fields from PARTY_CONFIG (and auto-lock if complete). */
+  function applyPartyConfig(){
+    if(PARTY_CONFIG.firstName) $("ansFirst").value = PARTY_CONFIG.firstName;
+    if(PARTY_CONFIG.middleName) $("ansMiddle").value = PARTY_CONFIG.middleName;
+    if(PARTY_CONFIG.birthMonth) $("ansMonth").value = PARTY_CONFIG.birthMonth;
+    if(PARTY_CONFIG.momShow) $("ansShow").value = PARTY_CONFIG.momShow;
+    if(PARTY_CONFIG.dadSong) $("ansSong").value = PARTY_CONFIG.dadSong;
+    if(PARTY_CONFIG.nameShortlist) $("customNames").value = PARTY_CONFIG.nameShortlist;
+    if(PARTY_CONFIG.dueDate){
+      $("dueDate").value = PARTY_CONFIG.dueDate;
+      dueDate = PARTY_CONFIG.dueDate.trim();
+    }
+    var norm = [
+      normalize(PARTY_CONFIG.firstName),
+      normalize(PARTY_CONFIG.middleName),
+      normalize(PARTY_CONFIG.birthMonth),
+      normalize(PARTY_CONFIG.momShow),
+      normalize(PARTY_CONFIG.dadSong)
+    ];
+    customNames = parseCustomNames(PARTY_CONFIG.nameShortlist);
+    if((PARTY_CONFIG.secret === "boy" || PARTY_CONFIG.secret === "girl") &&
+       norm.every(function(w){ return w.length >= 3 && w.length <= 10; })){
+      secret = PARTY_CONFIG.secret;
+      answers = norm;
+      $("pickBoy").classList.toggle("sel", secret === "boy");
+      $("pickGirl").classList.toggle("sel", secret === "girl");
+      $("pickBoy").setAttribute("aria-pressed", String(secret === "boy"));
+      $("pickGirl").setAttribute("aria-pressed", String(secret === "girl"));
+    }
+  }
+  applyPartyConfig();
 
   var startTarget = parseJoinTarget(window.location.hash + "&" + window.location.search);
   if(startTarget.room){
