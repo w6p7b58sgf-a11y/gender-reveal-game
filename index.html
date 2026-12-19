@@ -317,7 +317,7 @@
   .battle-menu button .move-sub{display:block;font-weight:400;font-size:11.5px;color:#5b6157;margin-top:2px}
   .battle-menu button.wide{grid-column:1/-1}
 
-  /* pixel cutscenes (to Professor Bee / after the battle) */
+  /* pixel cutscenes (to Professor Bea / after the battle) */
   .cutscene{--pscale:1.08;position:relative;height:364px;margin:14px 0 16px;border:4px solid var(--line);
     border-radius:16px;overflow:hidden;background:#e8f3e2}
   @media(max-width:720px){.cutscene{--pscale:.88;height:330px}}
@@ -495,18 +495,18 @@
     <section class="stage" id="stage-intro">
       <p class="kicker">a few words before you begin…</p>
       <div class="prof-layout">
-        <div class="prof-map"><div class="prof-sprite" id="profSprite" role="img" aria-label="WIC Professor Bee as a pixel overworld character in a lab coat with bee antennae"></div></div>
+        <div class="prof-map"><div class="prof-sprite" id="profSprite" role="img" aria-label="Professor Bea as a female pixel overworld character with long hair, lab coat, bee-striped sweater, wings, and bee antennae"></div></div>
         <div>
-          <span class="prof-name">WIC PROFESSOR BEE</span>
+          <span class="prof-name">PROFESSOR BEA</span>
           <div class="dialogue-box" aria-live="polite">
-            <div class="who-line">WIC PROFESSOR BEE</div>
+            <div class="who-line">PROFESSOR BEA</div>
             <span id="profText"></span><span class="dialogue-next" id="profNextMark" aria-hidden="true">▼</span>
           </div>
           <div class="intro-btns">
             <button class="btn" id="profNextBtn" type="button">Next ▼</button>
             <button class="btn secondary" id="profSkipBtn" type="button">Skip</button>
           </div>
-          <p class="hint">Everyone checked in and voted? Professor Bee has a few words for the family — then it is off to the hospital together.</p>
+          <p class="hint">Everyone checked in and voted? Professor Bea has a few words for the family — then it is off to the hospital together.</p>
         </div>
       </div>
     </section>
@@ -569,7 +569,7 @@
     <section class="stage active" id="stage-lobby">
       <p class="kicker">party lobby — check in, then vote</p>
       <h2>Scan in. Pick a side.</h2>
-      <p class="sub">Guests check in with their <b>name</b> and their <b>boy-or-girl vote</b> — right here on the host screen, or from <b>their own phone or iPad, anywhere</b>, by scanning the QR code once you host a remote party below. When everyone&rsquo;s in, Professor Bee will meet the family and the adventure begins together.</p>
+      <p class="sub">Guests check in with their <b>name</b> and their <b>boy-or-girl vote</b> — right here on the host screen, or from <b>their own phone or iPad, anywhere</b>, by scanning the QR code once you host a remote party below. When everyone&rsquo;s in, Professor Bea will meet the family and the adventure begins together.</p>
 
       <div class="lobby-grid">
         <div class="qr-card" id="qrCard">
@@ -672,15 +672,15 @@
         <div class="term-prompt"><span id="promptText">&gt; </span><span class="cursor" aria-hidden="true"></span></div>
       </div>
 
-      <p class="howto"><b>Terminal rules, just like Professor Bee explained:</b> one password is hidden among <b>16 word options</b> in the symbol soup. On your turn, tap <b>one</b> word to guess it — <b>Likeness</b> tells you how many letters are correct <i>and</i> in the right spot, so compare the words and narrow it down. You can also tap the <b>other characters</b>: a bracket pair hiding in the symbols, like <b>[!@#]</b>, <b>(&amp;*)</b> or <b>{?}</b>, can <b>take away a wrong name</b> or refill your attempts. You have <b>4 attempts</b> per password; run out and that round <b>starts over</b> with the words mixed up and new ones shuffled in. <b>Turn rule:</b> the banner names who is next — <b>only that player may press anything</b>. After one tap, the terminal locks and the turn passes to the next player.</p>
+      <p class="howto"><b>Terminal rules, just like Professor Bea explained:</b> one password is hidden among <b>16 word options</b> in the symbol soup. On your turn, tap <b>one</b> word to guess it — <b>Likeness</b> tells you how many letters are correct <i>and</i> in the right spot, so compare the words and narrow it down. You can also tap the <b>other characters</b>: a bracket pair hiding in the symbols, like <b>[!@#]</b>, <b>(&amp;*)</b> or <b>{?}</b>, can <b>take away a wrong name</b> or refill your attempts. You have <b>4 attempts</b> per password; run out and that round <b>starts over</b> with the words mixed up and new ones shuffled in. <b>Turn rule:</b> the banner names who is next — <b>only that player may press anything</b>. After one tap, the terminal locks and the turn passes to the next player.</p>
     </section>
 
-    <!-- CUTSCENE: to Professor Bee / after the battle -->
+    <!-- CUTSCENE: to Professor Bea / after the battle -->
     <section class="stage" id="stage-cutscene">
       <p class="kicker" id="cutKicker">at the hospital…</p>
       <h2 id="cutTitle">To the baby section.</h2>
       <div class="cutscene" id="cutScene" role="img"
-           aria-label="Pixel cutscene: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier go to Professor Bee to collect the baby.">
+           aria-label="Pixel cutscene: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier go to Professor Bea to collect the baby.">
         <div class="map-layer" id="cutMap" aria-hidden="true"></div>
         <div id="cutTrack"></div>
         <div class="level-up" id="levelUp" hidden>
@@ -1215,7 +1215,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else if(!secret){
       start.textContent = "Organizer: load the secret to begin →";
     } else {
-      start.textContent = "Everyone's in (" + guests.length + (guests.length === 1 ? " player" : " players") + ") — meet Professor Bee →";
+      start.textContent = "Everyone's in (" + guests.length + (guests.length === 1 ? " player" : " players") + ") — meet Professor Bea →";
     }
     $("organizerBtn").textContent = secret
       ? "Organizer only: change the secret"
@@ -1687,18 +1687,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     if(side){
       if(dress){ rect(5,10,7,3,"T"); rect(4,13,9,4,"T"); rect(5,12,7,1,"A"); }
-      else if(def.style==="prof"){ rect(5,10,7,7,"W"); rect(6,10,3,5,"T"); }
+      else if(def.style==="prof"){
+        /* tiny bee wing behind lab coat */
+        rect(12,10,3,3,"G"); px(15,11,"G");
+        rect(5,10,7,7,"W");
+        /* yellow & black bee-striped top under coat */
+        rect(5,10,4,5,"T"); rect(5,11,4,1,"e"); rect(5,13,4,1,"e"); rect(5,15,7,1,"e");
+      }
       else { rect(5,10,7,6,"T"); rect(5,15,7,1,baby?"W":"A"); }
       rect(7,10+Math.max(0,swing),3,4,def.style==="prof"?"W":"T");
       rect(7,14+Math.max(0,swing),3,2,"S");
     } else {
       var armCh = def.style==="prof" ? "W" : "T";
+      if(def.style==="prof"){
+        /* little bee wings peeking out behind shoulders */
+        rect(0,10,2,3,"G"); px(1,9,"G");
+        rect(14,10,2,3,"G"); px(14,9,"G");
+      }
       rect(2,10+Math.max(0,swing),2,4,armCh); rect(2,14+Math.max(0,swing),2,2,"S");
       rect(13,10+Math.max(0,-swing),2,4,armCh); rect(13,14+Math.max(0,-swing),2,2,"S");
       if(dress){ rect(5,10,7,2,"T"); rect(4,12,9,2,"T"); rect(3,14,11,3,"T"); rect(5,12,7,1,"A"); }
-      else if(def.style==="prof"){ rect(3,10,11,7,"W"); rect(7,10,3,5,"T"); rect(7,15,3,1,"A"); }
+      else if(def.style==="prof"){
+        rect(3,10,11,7,"W");
+        /* yellow & black bee-striped sweater under lab coat */
+        rect(6,10,5,5,"T"); rect(6,11,5,1,"e"); rect(6,13,5,1,"e"); rect(6,15,5,1,"A");
+      }
       else { rect(4,10,9,6,"T"); rect(4,15,9,1,baby?"W":"A"); }
-      if(dir==="up" && def.style==="long") rect(4,10,9,3,"H");
+      if(dir==="up" && (def.style==="long" || def.style==="prof")) rect(4,10,9,3,"H");
     }
 
     rect(4,3,9,7,"S");
@@ -1707,9 +1722,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var style = def.style || "short";
     if(side){
       if(style==="long"){ rect(4,2,10,2,"H"); rect(10,3,4,11,"H"); }
-      else if(style==="bun" || style==="prof"){
+      else if(style==="prof"){
+        /* long flowing hair + bee antennae */
+        rect(4,2,10,2,"H"); rect(10,3,4,11,"H");
+        px(4,1,"H"); px(3,0,"A"); px(10,1,"H"); px(11,0,"A");
+      }
+      else if(style==="bun"){
         rect(10,0,3,2,"H"); rect(4,2,9,2,"H"); rect(11,3,2,4,"H");
-        if(style==="prof"){ px(13,0,"A"); px(12,1,"H"); px(4,1,"A"); px(5,2,"H"); }
       }
       else if(style==="cap"){ rect(4,2,9,3,"C"); rect(1,5,6,1,"C"); rect(11,5,2,3,"H"); }
       else if(style==="baby"){
@@ -1728,16 +1747,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(def.cap){ rect(4,1,9,5,"C"); }
       }
       else {
-        if(style==="bun" || style==="prof") rect(7,0,3,2,"H");
+        if(style==="bun") rect(7,0,3,2,"H");
         if(style==="prof"){ px(3,0,"A"); px(4,1,"H"); px(12,0,"A"); px(11,1,"H"); }
         rect(4,2,9,8,"H");
-        if(style==="long") rect(3,3,11,8,"H");
+        if(style==="long" || style==="prof") rect(3,3,11,8,"H");
       }
     } else {
       if(style==="long"){ rect(4,2,9,2,"H"); rect(3,3,2,10,"H"); rect(12,3,2,10,"H"); }
-      else if(style==="bun" || style==="prof"){
+      else if(style==="prof"){
+        /* long hair down both sides + bee antennae */
+        rect(4,2,9,2,"H"); rect(3,3,2,11,"H"); rect(12,3,2,11,"H");
+        px(3,0,"A"); px(4,1,"H"); px(12,0,"A"); px(11,1,"H");
+      }
+      else if(style==="bun"){
         rect(7,0,3,2,"H"); rect(4,2,9,2,"H"); rect(4,4,1,3,"H"); rect(12,4,1,3,"H");
-        if(style==="prof"){ px(3,0,"A"); px(4,1,"H"); px(12,0,"A"); px(11,1,"H"); }
       }
       else if(style==="cap"){ rect(4,2,9,3,"C"); rect(4,5,11,1,"C"); rect(4,6,1,2,"H"); }
       else if(style==="baby"){
@@ -1810,9 +1833,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
   }
   function profDef(){
-    return {label:"WIC Professor Bee", height:92, style:"prof",
+    return {label:"Professor Bea", height:92, style:"prof",
       palette:{H:"#241408",S:"#a96f3f",e:"#160b03",M:"#8a3324",R:"#e08a6d",
-        T:"#f5b921",A:"#f5b921",W:"#f4f6f2",P:"#2b2f4a",F:"#111827"}};
+        T:"#f5b921",A:"#f5b921",W:"#f4f6f2",G:"#dbeafe",P:"#2b2f4a",F:"#111827"}};
   }
   function daycareDefs(){
     return [
@@ -2121,9 +2144,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     keyClick();
   });
 
-  /* ================= WIC Professor Bee intro ================= */
+  /* ================= Professor Bea intro ================= */
   var PROF_LINES = [
-    "Hello there! Welcome, everyone. My name is WIC Professor Bee.",
+    "Hello there! Welcome, everyone. My name is Professor Bea.",
     "Before you begin, remember this: a family is strongest when it stays together — every hand, every heart, side by side.",
     "Working as a family is the key. Listen to each other, help each other, and make sure nobody gets left behind.",
     "When things get hard, lean on one another. A problem that feels too big for one person is never too big for a family standing together.",
@@ -2381,7 +2404,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("cutSkipBtn").textContent = "Skip to the terminal";
     $("cutScene").setAttribute("aria-label",
       "Overworld cutscene inside the hospital: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk up the map " +
-      "to the baby section, where WIC Professor Bee stands next to the terminal by the nursery door and explains the terminal rules.");
+      "to the baby section, where Professor Bea stands next to the terminal by the nursery door and explains the terminal rules.");
     show("cutscene");
     resetCutStage();
     $("cutMap").innerHTML = mapSVG("hospital");
@@ -2405,7 +2428,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var firstPlayer = guests.length ? guests[0].name : "Player";
     var steps = [
       {who:"NARRATOR", wait:900,
-       text:"Professor Bee\u2019s words still ringing in their ears, the family arrives at the hospital \u2014 all together, nobody left behind."},
+       text:"Professor Bea\u2019s words still ringing in their ears, the family arrives at the hospital \u2014 all together, nobody left behind."},
       {who:"NARRATOR", wait:6800,
        text:"Up they go, through the hospital, toward the baby section. Fonz leads the way, and everyone follows close behind.",
        run:function(){
@@ -2413,39 +2436,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                      [0.52,0.20,"up"],[0.40,0.09,"up"],[0.52,0.09,"up"]], 5600);
        }},
       {who:"NARRATOR", wait:6200,
-       text:"There it is \u2014 the baby section. And look: WIC Professor Bee is standing right next to the terminal by the nursery door.",
+       text:"There it is \u2014 the baby section. And look: Professor Bea is standing right next to the terminal by the nursery door.",
        run:function(){
          walkFamily([[0.62,0.40,"right"],[0.56,0.30,"right"],[0.50,0.42,"right"],
                      [0.44,0.30,"right"],[0.38,0.42,"right"],[0.33,0.30,"right"]], 5000);
          cutLater(reduced ? 100 : 4200, function(){ setDir(actors.prof, "left"); });
        }},
-      {who:"WIC PROFESSOR BEE", wait:1000,
+      {who:"PROFESSOR BEA", wait:1000,
        text:"You made it \u2014 all together, just like a family should. Your little one is just through this door, in the baby section.",
        run:function(){ grantChime(); }},
       {who:"FONZ", wait:800,
        text:"We\u2019re here, Professor. How do we get through the door?"},
-      {who:"WIC PROFESSOR BEE", wait:1100,
+      {who:"PROFESSOR BEA", wait:1100,
        text:"This old terminal guards the door. Before you touch it, listen carefully \u2014 I will explain exactly how to get through it.",
        run:function(){ poseJump([actors.prof]); }},
-      {who:"WIC PROFESSOR BEE", wait:1100,
+      {who:"PROFESSOR BEA", wait:1100,
        text:"Rule one: a password is hidden among many word options in a soup of symbols. On your turn, tap one word to guess it.",
        run:function(){ clearJump([actors.prof]); poseJump([actors.prof]); }},
-      {who:"WIC PROFESSOR BEE", wait:1100,
+      {who:"PROFESSOR BEA", wait:1100,
        text:"Rule two: the terminal answers with Likeness \u2014 how many letters are correct and in the right spot. Compare the words, use the clues, and narrow it down together.",
        run:function(){ clearJump([actors.prof]); poseJump([actors.prof]); }},
-      {who:"WIC PROFESSOR BEE", wait:1200,
+      {who:"PROFESSOR BEA", wait:1200,
        text:"Rule three: you can also click the other characters. A bracket pair hiding in the symbols, like [!@#] or (&*), can take away a wrong name for you \u2014 or refill your attempts.",
        run:function(){ clearJump([actors.prof]); poseJump([actors.prof]); beep(1175,.16,"triangle",.055); }},
-      {who:"WIC PROFESSOR BEE", wait:1100,
+      {who:"PROFESSOR BEA", wait:1100,
        text:"Rule four: you have 4 attempts for each password. Run out, and that round starts over \u2014 the words get mixed up and new ones are shuffled in.",
        run:function(){ clearJump([actors.prof]); poseJump([actors.prof]); }},
-      {who:"WIC PROFESSOR BEE", wait:1300,
+      {who:"PROFESSOR BEA", wait:1300,
        text:"And the most important rule: the screen will name who is next. Only that player may press anything. Everyone else \u2014 hands off! Cheer, shout ideas, work as a family, and pass the device when the turn moves on.",
        run:function(){ clearJump([actors.prof]); poseJump(family); }},
       {who:"CINDY", wait:900,
        text:"One player taps, the whole family thinks. Together \u2014 just like you taught us, Professor.",
        run:function(){ clearJump(family); }},
-      {who:"WIC PROFESSOR BEE", wait:3600, btn:"Use the terminal \u2192",
+      {who:"PROFESSOR BEA", wait:3600, btn:"Use the terminal \u2192",
        text:"Exactly. Step up to the terminal, family. " + firstPlayer + ", you are first \u2014 only you may tap. Good luck!",
        run:function(){
          var pos = scenePos(family[0], 0.70, 0.40);
@@ -2468,7 +2491,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("cutSkipBtn").textContent = "Skip cutscene";
     $("cutScene").setAttribute("aria-label",
       "Overworld cutscene in the nursery: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk across the map " +
-      "to Professor Bee and the baby's crib, but Nan and Manny of Team Daycare walk in slowly, " +
+      "to Professor Bea and the baby's crib, but Nan and Manny of Team Daycare walk in slowly, " +
       "recite their rhyming motto, and reveal their plan to take the baby for themselves.");
     show("cutscene");
     resetCutStage();
@@ -2498,14 +2521,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     var steps = [
       {who:"NARRATOR", wait:900,
-       text:"Access granted. The nursery door slides open, and there \u2014 in a little crib beside Professor Bee \u2014 is the baby."},
+       text:"Access granted. The nursery door slides open, and there \u2014 in a little crib beside Professor Bea \u2014 is the baby."},
       {who:"NARRATOR", wait:6400,
        text:"Across the nursery they walk \u2014 Fonz leading, with Cindy, Alex, Ayanna, Mateo and Lumier right behind him. Nobody left behind.",
        run:function(){
          walkFamily([[0.52,0.40,"right"],[0.46,0.29,"right"],[0.40,0.42,"right"],
                      [0.34,0.29,"right"],[0.29,0.42,"right"],[0.24,0.29,"right"]], 5200);
        }},
-      {who:"WIC PROFESSOR BEE", wait:900,
+      {who:"PROFESSOR BEA", wait:900,
        text:"You did it \u2014 together, just like a family should. Come and meet your little one\u2026",
        run:function(){ setDir(actors.prof, "left"); grantChime(); }},
       {who:"FONZ", wait:700,
@@ -2562,7 +2585,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {who:"MANNY OF TEAM DAYCARE", wait:900,
        text:"Bottles at dawn, naps right on schedule, and a crib with our name on it. No family required!",
        run:function(){ clearJump(rivals); poseJump([actors.rival2]); }},
-      {who:"WIC PROFESSOR BEE", wait:900,
+      {who:"PROFESSOR BEA", wait:900,
        text:"No. A baby belongs with the family who loves them \u2014 and this family stays together.",
        run:function(){ clearJump(rivals); }},
       {who:"CINDY", wait:900,
@@ -2656,7 +2679,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          grantChime();
          burst(50, $("cutScene"));
        }},
-      {who:"WIC PROFESSOR BEE", wait:900,
+      {who:"PROFESSOR BEA", wait:900,
        text:"Now, Fonz and Cindy\u2026 come and collect your little one.",
        run:function(){ clearJump(family); }},
       {who:"NARRATOR", wait:5200,
@@ -3030,7 +3053,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           battle.playerHp = 50;
           hpRender();
           grantChime();
-          battleSay("<b>WIC Professor Bee:</b> “Hold on, family! Lean on each other — a family that stays together never gives up!” TEAM FAMILY recovered to 50 HP!");
+          battleSay("<b>Professor Bea:</b> “Hold on, family! Lean on each other — a family that stays together never gives up!” TEAM FAMILY recovered to 50 HP!");
           battle.turn++;
           setTimeout(battleMainMenu, reduced ? 700 : 3200);
         }, reduced ? 600 : 2400);
@@ -3176,7 +3199,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(lk) lk.textContent = "party lobby — waiting for the host to start";
       var ls = lobbySec.querySelector(".sub");
       if(ls) ls.innerHTML = "You're checked in from your own device. Watch the poll fill up — " +
-        "when everyone is in, the host starts and Professor Bee meets the family.";
+        "when everyone is in, the host starts and Professor Bea meets the family.";
       var hint = lobbySec.querySelector(".hint"); if(hint) hint.parentNode.removeChild(hint);
     }
     clone.querySelectorAll(".guest button").forEach(function(b){ b.parentNode.removeChild(b); });
