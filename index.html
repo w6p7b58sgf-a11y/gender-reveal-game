@@ -576,7 +576,7 @@
       <div class="grid2">
         <div>
           <label for="ansFirst">GIRL NAME PICK</label>
-          <input type="text" id="ansFirst" placeholder="e.g. Helen" autocomplete="off" maxlength="16">
+          <input type="text" id="ansFirst" placeholder="e.g. Helena" autocomplete="off" maxlength="16">
         </div>
         <div>
           <label for="ansMiddle">BOY NAME PICK</label>
@@ -904,7 +904,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Leave secret as null until you're ready to set "boy" or "girl". */
   var PARTY_CONFIG = {
     secret: "girl",           // "boy" | "girl"
-    firstName: "Helen",       // Girl name pick (3-10 letters)
+    firstName: "Helena",      // Girl name pick (3-10 letters)
     middleName: "Noah",       // Boy name pick (3-10 letters)
     birthMonth: "June",       // expected month
     momShow: "Tarzan",        // Mom's favorite movie (3-10 letters)
@@ -1182,13 +1182,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   $("demoBtn").addEventListener("click", function(){
-    $("ansFirst").value = "Helen";
+    $("ansFirst").value = "Helena";
     $("ansMiddle").value = "Noah";
     $("ansMonth").value = "June";
     $("ansShow").value = "Tarzan";
     $("ansSong").value = "Reptilia";
     $("customNames").value = "Liam, Oliver, Matheo, Lucas, Sophia, Maya, Elena, Chloe";
-    answers = ["HELEN","NOAH","JUNE","TARZAN","REPTILIA"];
+    answers = ["HELENA","NOAH","JUNE","TARZAN","REPTILIA"];
     customNames = parseCustomNames($("customNames").value);
     if(!$("dueDate").value.trim()) $("dueDate").value = "2027";
     dueDate = $("dueDate").value.trim();
