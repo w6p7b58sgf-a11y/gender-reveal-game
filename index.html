@@ -465,7 +465,34 @@
   .guest .where{color:#0369a1;font-size:11px;font-weight:700}
   body.remote-guest .walker{transition:transform .45s linear,bottom .9s ease}
   body.remote-guest:not(.my-turn) #window .btn,
-  body.remote-guest:not(.my-turn) #window .battle-menu button{opacity:.72}
+  body.remote-guest:not(.my-turn) #window .battle-menu button,
+  body.remote-guest:not(.my-turn) #turnReadyBtn,
+  body.remote-guest:not(.my-turn) #termLines .tword,
+  body.remote-guest:not(.my-turn) #termLines .tbracket,
+  body.remote-guest:not(.my-turn) #paradeNextBtn,
+  body.remote-guest:not(.my-turn) #celebrateBtn,
+  body.remote-guest:not(.my-turn) #challengerBtn{
+    opacity:.42; pointer-events:none; cursor:not-allowed;
+  }
+  .host-remote-wait{pointer-events:none!important;opacity:.52!important;filter:saturate(.5)}
+  .ready-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;
+    background:#fff7d6;color:#422006;border:4px solid var(--line);border-radius:16px;
+    padding:12px 16px;margin:0 0 14px;box-shadow:0 6px 0 rgba(43,47,43,.18);font-size:13.5px;font-weight:700}
+  .ready-bar[hidden]{display:none}
+  .ready-bar button{background:#2e9e4f;color:#fff;border:3px solid var(--line);border-radius:10px;
+    font-family:inherit;font-weight:700;font-size:13px;padding:9px 14px;min-height:42px;cursor:pointer}
+  .guest-story{margin:0 0 14px;background:linear-gradient(180deg,#fffdf2,#f7f5e8);
+    border:4px solid var(--line);border-radius:18px;padding:22px 20px;
+    box-shadow:0 12px 0 rgba(43,47,43,.18), 0 24px 44px rgba(23,54,32,.25)}
+  .guest-story[hidden]{display:none}
+  .guest-story .gs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:12px;font-weight:700;letter-spacing:.08em;color:#b91c1c;margin-bottom:10px}
+  .guest-story .gs-who{display:inline-block;background:var(--amber);color:#2a1a00;font-weight:700;
+    border-radius:999px;padding:4px 12px;font-size:12.5px;margin-bottom:10px}
+  .guest-story .gs-text{font-size:17px;line-height:1.65;color:var(--ink);min-height:84px}
+  .guest-story .gs-btns{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px}
+  .guest-story .gs-btns .btn{margin-top:0}
+  .guest-story .gs-status{font-size:13px;font-weight:700;color:#14532d;margin-top:12px;text-align:center}
   .remote-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:#14231a;color:#fff;border:3px solid #f5b921;border-radius:14px;padding:13px 18px;
@@ -483,6 +510,23 @@
     <span class="rb-turn" id="remoteBarTurn" hidden></span>
     <button type="button" id="remoteSkipTurnBtn" hidden>Skip offline player</button>
     <button type="button" id="remoteReconnectBtn" hidden>Reconnect</button>
+  </div>
+  <div class="ready-bar" id="readyBar" hidden aria-live="polite">
+    <span id="readyBarText">Reading together: 0/0 ready</span>
+    <button type="button" id="readyContinueBtn">Start main event together →</button>
+  </div>
+  <div class="guest-story" id="guestStory" hidden aria-live="polite">
+    <div class="gs-head">
+      <span id="gsTitle">STORY — READ AT YOUR OWN PACE</span>
+      <span id="gsCounter">1 / 1</span>
+    </div>
+    <span class="gs-who" id="gsWho">NARRATOR</span>
+    <div class="gs-text" id="gsText"></div>
+    <div class="gs-btns">
+      <button type="button" class="btn secondary" id="gsPrevBtn">← Back</button>
+      <button type="button" class="btn" id="gsNextBtn">Next →</button>
+    </div>
+    <div class="gs-status" id="gsStatus" hidden></div>
   </div>
   <div class="window" id="window">
     <div class="titlebar">
@@ -515,7 +559,7 @@
     <section class="stage" id="stage-setup">
       <p class="kicker">organizer only — players, no peeking</p>
       <h1>Load the secret.</h1>
-      <p class="sub">Whoever knows the answer sets it here, plus the five passwords the party will crack together on the terminal: <b>baby&rsquo;s first name, middle name, the month they&rsquo;re born, Mom&rsquo;s favorite show, and Dad&rsquo;s favorite song.</b> You can also add your <b>shortlist of other baby names</b> you&rsquo;re considering so guests have to guess which one is really it.</p>
+      <p class="sub">Whoever knows the answer sets it here, plus the five passwords the party will crack together on the terminal: <b>both a Girl name pick and a Boy name pick (so the gender stays a surprise!), the month they&rsquo;re born, Mom&rsquo;s favorite movie, and Dad&rsquo;s favorite song.</b> Add your <b>shortlist of other baby names</b> below so guests have to guess which ones are real.</p>
 
       <label>THE SECRET ANSWER</label>
       <div class="answer-pick" role="group" aria-label="Choose the secret answer">
@@ -531,12 +575,12 @@
 
       <div class="grid2">
         <div>
-          <label for="ansFirst">BABY&rsquo;S FIRST NAME</label>
-          <input type="text" id="ansFirst" placeholder="e.g. Noah" autocomplete="off" maxlength="16">
+          <label for="ansFirst">GIRL NAME PICK</label>
+          <input type="text" id="ansFirst" placeholder="e.g. Helen" autocomplete="off" maxlength="16">
         </div>
         <div>
-          <label for="ansMiddle">BABY&rsquo;S MIDDLE NAME</label>
-          <input type="text" id="ansMiddle" placeholder="e.g. Jordan" autocomplete="off" maxlength="16">
+          <label for="ansMiddle">BOY NAME PICK</label>
+          <input type="text" id="ansMiddle" placeholder="e.g. Noah" autocomplete="off" maxlength="16">
         </div>
         <div>
           <label for="ansMonth">MONTH THEY&rsquo;RE BORN</label>
@@ -553,7 +597,7 @@
       </div>
 
       <label for="customNames">OTHER BABY NAMES YOU&rsquo;RE CONSIDERING (OPTIONAL — SHOWN IN THE TERMINAL)</label>
-      <textarea id="customNames" placeholder="e.g. Liam, Oliver, Mateo, Elijah, Sophia, Maya, Elena, Chloe (comma or line separated, any length 3–10 letters)" autocomplete="off"></textarea>
+      <textarea id="customNames" placeholder="e.g. Liam, Oliver, Matheo, Elijah, Sophia, Maya, Elena, Chloe (comma or line separated, any length 3–10 letters)" autocomplete="off"></textarea>
 
       <label for="dueDate">DUE YEAR (OPTIONAL — WALK SAYS &ldquo;WELCOMING IN [MONTH] [YEAR]&rdquo;)</label>
       <input type="text" id="dueDate" placeholder="e.g. 2027" autocomplete="off" maxlength="24">
@@ -680,7 +724,7 @@
       <p class="kicker" id="cutKicker">at the hospital…</p>
       <h2 id="cutTitle">To the baby section.</h2>
       <div class="cutscene" id="cutScene" role="img"
-           aria-label="Pixel cutscene: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier go to Professor Bea to collect the baby.">
+           aria-label="Pixel cutscene: Fonz, Cindy, Alex, Ayanna, Matheo and Lumi go to Professor Bea to collect the baby.">
         <div class="map-layer" id="cutMap" aria-hidden="true"></div>
         <div id="cutTrack"></div>
         <div class="level-up" id="levelUp" hidden>
@@ -707,7 +751,7 @@
               <path d="M20 204 Q120 174 220 204 L220 230 Q120 200 20 230 Z" fill="#bfe8d8"/>
               <path d="M52 40 Q84 140 62 252 M188 40 Q156 140 178 252" fill="none" stroke="rgba(120,90,40,.28)" stroke-width="7" stroke-linecap="round"/>
               <path d="M120 20 Q104 140 120 260" fill="none" stroke="rgba(120,90,40,.18)" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="120" cy="72" r="34" fill="#d69a72"/>
+              <circle cx="120" cy="72" r="34" fill="#e8c2a3"/>
               <path d="M86 68 Q90 36 120 36 Q150 36 154 68 Q138 50 120 50 Q102 50 86 68 Z" fill="#fff7e6"/>
               <path d="M100 76 q7 6 14 0 M126 76 q7 6 14 0" fill="none" stroke="#3a2417" stroke-width="4" stroke-linecap="round"/>
               <circle cx="98" cy="88" r="7" fill="#ff8fab" opacity=".65"/>
@@ -745,7 +789,7 @@
         <p class="dl-complete">WELCOME HOME</p>
 
         <div class="parade" id="paradeScene" role="img"
-             aria-label="Pixel family walk: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk across the map first, then call the baby to come join them, and the whole family walks across together to go home.">
+             aria-label="Pixel family walk: Fonz, Cindy, Alex, Ayanna, Matheo and Lumi walk across the map first, then call the baby to come join them, and the whole family walks across together to go home.">
           <div class="map-layer" id="paradeMap" aria-hidden="true"></div>
           <div class="parade-caption" id="paradeCaption" aria-live="polite"></div>
           <div id="paradeTrack"></div>
@@ -860,12 +904,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Leave secret as null until you're ready to set "boy" or "girl". */
   var PARTY_CONFIG = {
     secret: "girl",           // "boy" | "girl"
-    firstName: "Helen",       // 3-10 letters
-    middleName: "Rose",       // placeholder (3-10 letters) — swap anytime!
+    firstName: "Helen",       // Girl name pick (3-10 letters)
+    middleName: "Noah",       // Boy name pick (3-10 letters)
     birthMonth: "June",       // expected month
     momShow: "Tarzan",        // Mom's favorite movie (3-10 letters)
     dadSong: "Reptilia",      // Dad's favorite song (by The Strokes)
-    nameShortlist: "Noah",    // extra baby names shown in the terminal
+    nameShortlist: "Liam, Oliver, Matheo, Lucas, Sophia, Maya, Elena, Chloe",
     dueDate: "June 26, 2027"  // shown in the family walk
   };
 
@@ -890,10 +934,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var hasRevealed = false;
 
   var FILES = [
-    { label:"BABY'S FIRST NAME",    file:"FIRST_NAME.DAT", bank:"names",
-      title:"Guess the first name.", req:"WHAT IS THE BABY'S FIRST NAME?" },
-    { label:"BABY'S MIDDLE NAME",   file:"MIDDLE_NAME.DAT", bank:"names",
-      title:"Guess the middle name.", req:"WHAT IS THE BABY'S MIDDLE NAME?" },
+    { label:"GIRL NAME PICK",       file:"GIRL_NAME.DAT", bank:"names",
+      title:"Guess the Girl name pick.", req:"WHAT IS THE GIRL NAME PICK? (WE CRACK BOTH!)" },
+    { label:"BOY NAME PICK",        file:"BOY_NAME.DAT", bank:"names",
+      title:"Guess the Boy name pick.", req:"WHAT IS THE BOY NAME PICK? (WE CRACK BOTH!)" },
     { label:"MONTH THEY'RE BORN",   file:"BIRTH_MONTH.DAT", bank:"months",
       title:"Guess the month they're born.", req:"IN WHAT MONTH WILL THE BABY BE BORN?" },
     { label:"MOM'S FAVORITE MOVIE", file:"MOM_MOVIE.DAT", bank:"shows",
@@ -912,7 +956,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "MICHAEL GABRIEL ANTHONY MATTHEW JESSICA REBECCA ABIGAIL NATALIE CAMERON BRANDON MELISSA VANESSA " +
       "ISABELLA BENJAMIN VICTORIA SAMANTHA JONATHAN NICHOLAS ALEXANDER ELIZABETH KATHERINE CHRISTINA STEPHANIE " +
       "ALMA ROSA LOLA NOVA IVAN ELIO ARLO FREYA WILLOW HAZEL VIOLET AURORA STELLA LAYLA PENELOPE SCARLETT CHARLOTTE " +
-      "MATEO LUMIER AYANNA FONZ CINDY ANDRE ROSALIE VALENTINA GABRIELA ALEJANDRO SANTIAGO FERNANDO RICARDO EDUARDO").split(" "),
+      "MATHEO LUMI AYANNA FONZ CINDY ANDRE ROSALIE VALENTINA GABRIELA ALEJANDRO SANTIAGO FERNANDO RICARDO EDUARDO").split(" "),
     months: ("MAY JUNE JULY MARCH APRIL AUGUST JANUARY OCTOBER FEBRUARY NOVEMBER DECEMBER SEPTEMBER " +
       "SPRING SUMMER WINTER AUTUMN MONDAY TUESDAY FRIDAY SUNDAY SEASON HOLIDAY BIRTHDAY " +
       "WEDNESDAY THURSDAY SATURDAY WEEKEND NEWYEAR EASTER MOTHERS FATHERS HALLOWEEN CHRISTMAS " +
@@ -1101,8 +1145,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(demoMode){
       cheat.hidden = false;
       cheat.innerHTML = "<b>DEMO MODE cheat sheet</b> (only you can see this in testing): " +
-        "first name <b>" + answers[0] + "</b> · middle name <b>" + answers[1] + "</b> · " +
-        "birth month <b>" + answers[2] + "</b> · Mom's show <b>" + answers[3] + "</b> · " +
+        "girl name <b>" + answers[0] + "</b> · boy name <b>" + answers[1] + "</b> · " +
+        "birth month <b>" + answers[2] + "</b> · Mom's movie <b>" + answers[3] + "</b> · " +
         "Dad's song <b>" + answers[4] + "</b>" +
         (customNames.length ? " · shortlist decoys: <b>" + customNames.join(", ") + "</b>" : "") +
         ". The boy/girl answer is random — no peeking!";
@@ -1138,13 +1182,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   $("demoBtn").addEventListener("click", function(){
-    $("ansFirst").value = "Noah";
-    $("ansMiddle").value = "Jordan";
-    $("ansMonth").value = "March";
-    $("ansShow").value = "Friends";
-    $("ansSong").value = "Happy";
-    $("customNames").value = "Liam, Oliver, Mateo, Lucas, Sophia, Maya, Elena, Chloe";
-    answers = ["NOAH","JORDAN","MARCH","FRIENDS","HAPPY"];
+    $("ansFirst").value = "Helen";
+    $("ansMiddle").value = "Noah";
+    $("ansMonth").value = "June";
+    $("ansShow").value = "Tarzan";
+    $("ansSong").value = "Reptilia";
+    $("customNames").value = "Liam, Oliver, Matheo, Lucas, Sophia, Maya, Elena, Chloe";
+    answers = ["HELEN","NOAH","JUNE","TARZAN","REPTILIA"];
     customNames = parseCustomNames($("customNames").value);
     if(!$("dueDate").value.trim()) $("dueDate").value = "2027";
     dueDate = $("dueDate").value.trim();
@@ -1347,7 +1391,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
     var term = $("terminal");
-    if(term) term.classList.toggle("locked", !turnUnlocked);
+    var waitRemote = (typeof remoteMode !== "undefined" && remoteMode === "host" && g && !!g.remoteId && !executingRemoteAction);
+    if(term){
+      term.classList.toggle("locked", !turnUnlocked);
+      term.classList.toggle("host-remote-wait", waitRemote);
+    }
+    var banner = $("turnBanner");
+    if(banner) banner.classList.toggle("host-remote-wait", waitRemote);
     document.querySelectorAll("#termLines .tword, #termLines .tbracket").forEach(function(el){
       el.disabled = !turnUnlocked;
     });
@@ -1590,8 +1640,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     resetProfessor();
     show("intro");
     grantChime();
+    if(typeof openStoryBarrier === "function"){
+      openStoryBarrier(
+        "intro",
+        "PROFESSOR BEA — READ AT YOUR OWN PACE",
+        PROF_LINES.map(function(line){ return {who:"PROFESSOR BEA", text:line}; }),
+        "Ready for the hospital! \u2713",
+        function(){ startHospitalCutscene(); }
+      );
+    }
   });
   function startHacking(){
+    if(typeof closeStoryBarrier === "function") closeStoryBarrier(true);
     roundIdx = 0; lockouts = 0; totalGuesses = 0; operatorIdx = 0; turnUnlocked = false;
     solved = [false,false,false,false,false];
     $("termLog").innerHTML = "";
@@ -1814,20 +1874,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var isBoy = secret === "boy";
     return [
       {label:"Fonz (Father)", height:94, style:"short",
-       palette:{H:"#241408",S:"#8d5a3b",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#14b8a6",A:"#0f766e",P:"#1e3a5f",F:"#111827"}},
+       palette:{H:"#241408",S:"#c79977",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#14b8a6",A:"#0f766e",P:"#1e3a5f",F:"#111827"}},
       {label:"Cindy (Mom)", height:90, style:"long", dress:true,
-       palette:{H:"#1c1008",S:"#a06a42",e:"#160b03",M:"#8a3324",R:"#e08a6d",T:"#f59e0b",A:"#b45309",F:"#7c2d12"}},
+       palette:{H:"#1c1008",S:"#d6ad8c",e:"#160b03",M:"#8a3324",R:"#e08a6d",T:"#f59e0b",A:"#b45309",F:"#7c2d12"}},
       {label:"Alex (oldest son)", height:80, style:"cap",
-       palette:{H:"#241408",S:"#96613c",e:"#160b03",M:"#5b2d16",R:"#d18a63",T:"#22c55e",A:"#15803d",P:"#374151",F:"#111827",C:"#1d4ed8"}},
+       palette:{H:"#241408",S:"#cc9f7d",e:"#160b03",M:"#5b2d16",R:"#d18a63",T:"#22c55e",A:"#15803d",P:"#374151",F:"#111827",C:"#1d4ed8"}},
       {label:"Ayanna (oldest daughter)", height:77, style:"bun", dress:true,
-       palette:{H:"#2b1608",S:"#a9744a",e:"#160b03",M:"#8a3324",R:"#e09a76",T:"#a78bfa",A:"#7c3aed",F:"#4c1d95"}},
-      {label:"Mateo (middle son)", height:69, style:"short",
-       palette:{H:"#160b03",S:"#8d5a3b",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#fb923c",A:"#c2410c",P:"#14532d",F:"#111827"}},
-      {label:"Lumier (young son)", height:61, style:"short",
-       palette:{H:"#3a2417",S:"#a06a42",e:"#160b03",M:"#5b2d16",R:"#e08a6d",T:"#facc15",A:"#a16207",P:"#7f1d1d",F:"#111827"}},
+       palette:{H:"#2b1608",S:"#dcb696",e:"#160b03",M:"#8a3324",R:"#e09a76",T:"#a78bfa",A:"#7c3aed",F:"#4c1d95"}},
+      {label:"Matheo (middle son)", height:69, style:"short",
+       palette:{H:"#160b03",S:"#c79977",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#fb923c",A:"#c2410c",P:"#14532d",F:"#111827"}},
+      {label:"Lumi (young son)", height:61, style:"short",
+       palette:{H:"#3a2417",S:"#d6ad8c",e:"#160b03",M:"#5b2d16",R:"#e08a6d",T:"#facc15",A:"#a16207",P:"#7f1d1d",F:"#111827"}},
       {label:"Baby", height:54, style:"baby", baby:true,
        bow:!neutralBaby && !isBoy, cap:!neutralBaby && isBoy,
-       palette:{H:"#3a2417",S:"#b57a52",e:"#241408",M:"#7c3f2c",R:"#ff8fab",
+       palette:{H:"#3a2417",S:"#e2bc9c",e:"#241408",M:"#7c3f2c",R:"#ff8fab",
          T:neutralBaby ? "#facc15" : "ACCENT", A:neutralBaby ? "#facc15" : "#db2777",
          C:"#1d4ed8", W:"#ffffff", F:"#3a2417"}}
     ];
@@ -1842,7 +1902,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {label:"Nan of Team Daycare", height:88, style:"long", dress:true,
        palette:{H:"#d6336c",S:"#c68863",e:"#160b03",M:"#8a3324",R:"#f0a58e",T:"#f4f6f2",A:"#0e7490",F:"#111827"}},
       {label:"Manny of Team Daycare", height:92, style:"short",
-       palette:{H:"#0e7490",S:"#8d5a3b",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#f4f6f2",A:"#d6336c",P:"#1f2937",F:"#111827"}}
+       palette:{H:"#0e7490",S:"#c79977",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#f4f6f2",A:"#d6336c",P:"#1f2937",F:"#111827"}}
     ];
   }
 
@@ -1976,7 +2036,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var centerLeft = Math.max(4, (sceneW - totalW) / 2);
     var startLeft = -totalW - 40;
     var exitLeft = sceneW + 40;
-    var name = titleCase(answers[0]);
+    var name = titleCase(secret === "boy" ? answers[1] : answers[0]);
     var due = dueMonthYear();
     var welcoming = due ? "Welcoming in " + due + "!" : "Welcoming soon!";
 
@@ -2109,7 +2169,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     buildParade();
     $("paradeScene").setAttribute("aria-label",
-      "Overworld family walk: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk across " +
+      "Overworld family walk: Fonz, Cindy, Alex, Ayanna, Matheo and Lumi walk across " +
       "the map first, then call the baby to come join them, and the whole family " +
       "walks across together, all the way home.");
     show("reveal");
@@ -2194,6 +2254,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("profSkipBtn").addEventListener("click", function(){
     if(profTimer) clearInterval(profTimer);
     profTyping = false;
+    if(typeof closeStoryBarrier === "function") closeStoryBarrier(true);
     keyClick(); startHospitalCutscene();
   });
 
@@ -2403,7 +2464,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("cutTitle").textContent = "To the baby section.";
     $("cutSkipBtn").textContent = "Skip to the terminal";
     $("cutScene").setAttribute("aria-label",
-      "Overworld cutscene inside the hospital: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk up the map " +
+      "Overworld cutscene inside the hospital: Fonz, Cindy, Alex, Ayanna, Matheo and Lumi walk up the map " +
       "to the baby section, where Professor Bea stands next to the terminal by the nursery door and explains the terminal rules.");
     show("cutscene");
     resetCutStage();
@@ -2479,6 +2540,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        }}
     ];
     runCutSteps("hospital", steps, function(){ startHacking(); });
+    if(typeof openStoryBarrier === "function"){
+      openStoryBarrier(
+        "hospital",
+        "TO THE BABY SECTION — READ AT YOUR OWN PACE",
+        steps.map(function(st){ return {who:st.who || "NARRATOR", text:st.text}; }),
+        "Ready for the terminal! \u2713",
+        function(){ stopCutscene(); startHacking(); }
+      );
+    }
   }
 
   function startPreCutscene(){
@@ -2490,7 +2560,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("cutTitle").textContent = "Time to collect the baby.";
     $("cutSkipBtn").textContent = "Skip cutscene";
     $("cutScene").setAttribute("aria-label",
-      "Overworld cutscene in the nursery: Fonz, Cindy, Alex, Ayanna, Mateo and Lumier walk across the map " +
+      "Overworld cutscene in the nursery: Fonz, Cindy, Alex, Ayanna, Matheo and Lumi walk across the map " +
       "to Professor Bea and the baby's crib, but Nan and Manny of Team Daycare walk in slowly, " +
       "recite their rhyming motto, and reveal their plan to take the baby for themselves.");
     show("cutscene");
@@ -2523,7 +2593,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {who:"NARRATOR", wait:900,
        text:"Access granted. The nursery door slides open, and there \u2014 in a little crib beside Professor Bea \u2014 is the baby."},
       {who:"NARRATOR", wait:6400,
-       text:"Across the nursery they walk \u2014 Fonz leading, with Cindy, Alex, Ayanna, Mateo and Lumier right behind him. Nobody left behind.",
+       text:"Across the nursery they walk \u2014 Fonz leading, with Cindy, Alex, Ayanna, Matheo and Lumi right behind him. Nobody left behind.",
        run:function(){
          walkFamily([[0.52,0.40,"right"],[0.46,0.29,"right"],[0.40,0.42,"right"],
                      [0.34,0.29,"right"],[0.29,0.42,"right"],[0.24,0.29,"right"]], 5200);
@@ -2602,9 +2672,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        }}
     ];
     runCutSteps("pre", steps, finishPreCutscene);
+    if(typeof openStoryBarrier === "function"){
+      openStoryBarrier(
+        "pre",
+        "TEAM DAYCARE — READ AT YOUR OWN PACE",
+        steps.map(function(st){ return {who:st.who || "NARRATOR", text:st.text}; }),
+        "Ready for battle! \u2713",
+        finishPreCutscene
+      );
+    }
   }
   function finishPreCutscene(){
     if(cutDone) return;
+    if(typeof closeStoryBarrier === "function") closeStoryBarrier(true);
     cutDone = true;
     stopCutscene();
     startBattleMusic();
@@ -2672,7 +2752,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          beep(784,.12,"square",.04); beep(659,.12,"square",.04,.3); beep(523,.16,"square",.04,.6);
        }},
       {who:"NARRATOR", wait:3600,
-       text:"The family did it \u2014 together! Fonz, Cindy, Alex, Ayanna, Mateo and Lumier jump for joy!",
+       text:"The family did it \u2014 together! Fonz, Cindy, Alex, Ayanna, Matheo and Lumi jump for joy!",
        run:function(){
          family.forEach(function(el){ setDir(el, "down"); });
          poseJump(family);
@@ -2796,6 +2876,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   $("cutSkipBtn").addEventListener("click", function(){
     keyClick();
+    if(typeof closeStoryBarrier === "function") closeStoryBarrier(true);
     if(cutMode === "hospital"){ stopCutscene(); startHacking(); }
     else if(cutMode === "post") finishPostCutscene();
     else finishPreCutscene();
@@ -2843,6 +2924,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.addEventListener("click", item.fn);
       menu.appendChild(b);
     });
+    var bg = guests.length && battle ? guests[battle.turn % guests.length] : null;
+    var waitRemote = (typeof remoteMode !== "undefined" && remoteMode === "host" && bg && !!bg.remoteId);
+    menu.classList.toggle("host-remote-wait", waitRemote);
   }
   function hpRender(){
     [["rival", battle.rivalHp], ["player", battle.playerHp]].forEach(function(pair){
@@ -3126,6 +3210,101 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     startBattle();
   });
 
+  /* ================= own-pace story reading barrier ================= */
+  var storyBarrier = null;      // host: {id, ready:{peerId:true}, onDone, doneLabel}
+  var guestStoryData = null;    // guest: {id, title, lines, doneLabel, idx, sentReady}
+
+  function onlineRemoteGuests(){
+    return guests.filter(function(g){ return g.remoteId && g.online; });
+  }
+  function updateReadyBar(){
+    var bar = $("readyBar"), txt = $("readyBarText");
+    if(!bar || !storyBarrier || remoteMode !== "host"){
+      if(bar) bar.hidden = true;
+      return;
+    }
+    var rg = onlineRemoteGuests();
+    if(!rg.length){ bar.hidden = true; return; }
+    var readyCount = rg.filter(function(g){ return !!storyBarrier.ready[g.remoteId]; }).length;
+    bar.hidden = false;
+    txt.textContent = "Read at your own pace: " + readyCount + " / " + rg.length + " remote player" +
+      (rg.length === 1 ? "" : "s") + " ready";
+  }
+  function openStoryBarrier(id, title, lines, doneLabel, onDone){
+    storyBarrier = {id:id, title:title, lines:lines, doneLabel:doneLabel, ready:{}, onDone:onDone};
+    if(remoteMode === "host"){
+      remoteBroadcast({type:"story", id:id, title:title, lines:lines, doneLabel:doneLabel});
+      updateReadyBar();
+    }
+  }
+  function closeStoryBarrier(silent){
+    if(!storyBarrier){ $("readyBar").hidden = true; return; }
+    storyBarrier = null;
+    $("readyBar").hidden = true;
+    if(!silent && remoteMode === "host") remoteBroadcast({type:"story-end"});
+    else if(remoteMode === "host") remoteBroadcast({type:"story-end"});
+  }
+  function handleStoryReady(conn, msg){
+    if(!storyBarrier || msg.id !== storyBarrier.id) return;
+    storyBarrier.ready[conn.peer] = true;
+    updateReadyBar();
+    var rg = onlineRemoteGuests();
+    var readyCount = rg.filter(function(g){ return !!storyBarrier.ready[g.remoteId]; }).length;
+    remoteBroadcast({type:"story-progress", id:storyBarrier.id, ready:readyCount, total:rg.length});
+    if(rg.length > 0 && readyCount >= rg.length){
+      var done = storyBarrier.onDone;
+      closeStoryBarrier(false);
+      if(done) done();
+    }
+  }
+  $("readyContinueBtn").addEventListener("click", function(){
+    if(!storyBarrier) return;
+    var done = storyBarrier.onDone;
+    closeStoryBarrier(false);
+    keyClick();
+    if(done) done();
+  });
+  function renderGuestStory(){
+    var box = $("guestStory");
+    if(!guestStoryData){ box.hidden = true; return; }
+    var d = guestStoryData;
+    var line = d.lines[d.idx] || {who:"NARRATOR", text:""};
+    box.hidden = false;
+    $("gsTitle").textContent = d.title || "STORY — READ AT YOUR OWN PACE";
+    $("gsCounter").textContent = (d.idx + 1) + " / " + d.lines.length;
+    $("gsWho").textContent = line.who || "NARRATOR";
+    $("gsText").textContent = line.text || "";
+    $("gsPrevBtn").disabled = d.idx <= 0;
+    var atEnd = d.idx >= d.lines.length - 1;
+    $("gsNextBtn").disabled = d.sentReady;
+    $("gsNextBtn").textContent = d.sentReady
+      ? "Waiting for everyone…"
+      : (atEnd ? (d.doneLabel || "Ready! ✓") : "Next →");
+    $("gsStatus").hidden = !d.sentReady;
+  }
+  $("gsPrevBtn").addEventListener("click", function(){
+    if(!guestStoryData || guestStoryData.idx <= 0) return;
+    guestStoryData.idx--;
+    keyClick();
+    renderGuestStory();
+  });
+  $("gsNextBtn").addEventListener("click", function(){
+    if(!guestStoryData || guestStoryData.sentReady) return;
+    if(guestStoryData.idx < guestStoryData.lines.length - 1){
+      guestStoryData.idx++;
+      keyClick();
+      renderGuestStory();
+      return;
+    }
+    guestStoryData.sentReady = true;
+    $("gsStatus").textContent = "You're ready! Waiting for the rest of the family…";
+    keyClick();
+    renderGuestStory();
+    if(remoteGuestConn && remoteGuestConn.open){
+      try{ remoteGuestConn.send({type:"story-ready", id:guestStoryData.id}); }catch(e){}
+    }
+  });
+
   /* ================= remote Jackbox-style play ================= */
   var remoteMode = null;            // null | "host" | "guest"
   var remotePeer = null, remoteRoomId = "";
@@ -3406,12 +3585,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!msg || typeof msg !== "object") return;
       if(msg.type === "join") handleJoin(conn, msg);
       else if(msg.type === "action") handleRemoteAction(conn, msg.action || {});
+      else if(msg.type === "story-ready") handleStoryReady(conn, msg);
     });
     var drop = function(){
       if(remoteConns[conn.peer] === conn) delete remoteConns[conn.peer];
       var g = guests.filter(function(x){ return x.remoteId === conn.peer; })[0];
       if(g && g.online){
-        g.online = false; renderRoster(); updateRemoteBar(); scheduleBroadcast();
+        g.online = false; renderRoster(); updateRemoteBar(); updateReadyBar(); scheduleBroadcast();
         remoteToast(g.name + " disconnected — they can reconnect with the same name.");
       }
     };
@@ -3500,6 +3680,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     executingRemoteAction = true;
     try{ el.click(); }catch(e){}
     executingRemoteAction = false;
+    if(activeStage() === "hack") renderOperator();
     if(action.id && ROTATE_IDS[action.id] && guests.length)
       remoteActorIdx = (remoteActorIdx + 1) % guests.length;
     try{ conn.send({type:"action-ok"}); }catch(e){}
@@ -3678,6 +3859,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       kidsYell();
     } else if(msg.type === "confetti"){
       if(msg.kind === "rain") rain(msg.n); else burst(msg.n);
+    } else if(msg.type === "story"){
+      guestStoryData = {id:msg.id, title:msg.title, lines:msg.lines || [], doneLabel:msg.doneLabel, idx:0, sentReady:false};
+      renderGuestStory();
+    } else if(msg.type === "story-progress"){
+      if(guestStoryData && guestStoryData.id === msg.id && guestStoryData.sentReady){
+        $("gsStatus").textContent = "Waiting for everyone to meet together… (" + msg.ready + " / " + msg.total + " ready)";
+      }
+    } else if(msg.type === "story-end"){
+      guestStoryData = null;
+      renderGuestStory();
     }
   }
   function morphNode(target, source){
@@ -3761,6 +3952,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     var myTurn = !!(msg.actorRemoteId && remotePeer && msg.actorRemoteId === remotePeer.id);
     document.body.classList.toggle("my-turn", myTurn);
+    if(!myTurn){
+      document.querySelectorAll("#turnReadyBtn, #termLines .tword, #termLines .tbracket, #battleMenu button, #paradeNextBtn, #celebrateBtn, #challengerBtn").forEach(function(el){
+        el.disabled = true;
+      });
+    }
     var bar = $("remoteBar"), turn = $("remoteBarTurn");
     bar.hidden = false;
     bar.classList.toggle("my-turn", myTurn);
