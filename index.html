@@ -2872,8 +2872,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // Suspenseful handheld-style evolution loop (alternating twinkling arpeggio, original)
   var evoColorTimer = null, evoColorToggle = false;
-  function startEvoColors(intervalMs){
+  function startEvoColors(intervalMs, fromRemote){
     if(evoColorTimer){ clearInterval(evoColorTimer); evoColorTimer = null; }
+    if(!fromRemote && typeof remoteBroadcast === "function" && remoteMode === "host"){
+      remoteBroadcast({type:"evo-colors", ms:intervalMs || 420});
+    }
     var apply = function(){
       evoColorToggle = !evoColorToggle;
       var egg = $("eggWrap"), scene = $("cutScene");
@@ -2889,8 +2892,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     apply();
     evoColorTimer = setInterval(apply, intervalMs || 420);
   }
-  function stopEvoColors(){
+  function stopEvoColors(fromRemote){
     if(evoColorTimer){ clearInterval(evoColorTimer); evoColorTimer = null; }
+    if(!fromRemote && typeof remoteBroadcast === "function" && remoteMode === "host"){
+      remoteBroadcast({type:"evo-colors", ms:0});
+    }
     var egg = $("eggWrap"), scene = $("cutScene");
     if(egg) egg.classList.remove("evo-blue","evo-pink");
     if(scene) scene.classList.remove("evo-blue","evo-pink");
@@ -4381,7 +4387,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(remoteMode !== "host") return;
     Object.keys(remoteConns).forEach(function(id){
       var c = remoteConns[id];
-      if(c && c.open){ try{ c.send(msg); }catch(e){} }
+      if(!c || !c.open) return;
+      // Backpressure guard: skip heavy state snapshots while a slow mobile connection catches up
+      if(msg && msg.type === "state" && c.dataChannel && c.dataChannel.bufferedAmount > 262144) return;
+      try{ c.send(msg); }catch(e){}
     });
   }
 
@@ -4454,13 +4463,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function scheduleBroadcast(){
     if(remoteMode !== "host" || snapshotTimer) return;
-    snapshotTimer = setTimeout(function(){ snapshotTimer = null; broadcastState(false); }, 120);
+    snapshotTimer = setTimeout(function(){ snapshotTimer = null; broadcastState(false); }, 280);
   }
   function startSnapshotSync(){
     if(snapshotPoll) return;
-    var obs = new MutationObserver(scheduleBroadcast);
+    var obs = new MutationObserver(function(mutations){
+      // Ignore high-frequency local evolution glow toggles so we don't flood WebRTC during the reveal!
+      var meaningful = mutations.some(function(m){
+        if(m.type === "attributes" && m.attributeName === "class" &&
+           (m.target.id === "eggWrap" || m.target.id === "cutScene")) return false;
+        return true;
+      });
+      if(meaningful) scheduleBroadcast();
+    });
     obs.observe($("window"), {subtree:true, childList:true, attributes:true, characterData:true});
-    snapshotPoll = setInterval(function(){ broadcastState(false); }, 350);
+    snapshotPoll = setInterval(function(){ broadcastState(false); }, 700);
   }
 
   function updateRemoteBar(){
@@ -4871,11 +4888,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("remoteReconnectBtn").hidden = false;
     document.body.classList.remove("my-turn");
   }
+  var autoReconnectTimer = null;
   function guestDisconnected(){
     if(remoteMode !== "guest") return;
     if(myJoined){
-      remoteToast("Connection to the host dropped. Tap Reconnect — your seat and vote are saved.");
+      remoteToast("Connection hiccup — reconnecting automatically…");
       showReconnect();
+      if(!autoReconnectTimer){
+        autoReconnectTimer = setTimeout(function(){
+          autoReconnectTimer = null;
+          if(remoteMode === "guest" && myJoined && (!remoteGuestConn || !remoteGuestConn.open)){
+            connectToHost();
+          }
+        }, 1600);
+      }
     }
   }
   function sendJoin(){
@@ -4951,6 +4977,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else if(msg.mode === "evo-fanfare") playEvolutionFanfare();
       else if(msg.mode === "route") startRouteMusic();
       else if(msg.mode === "stop") stopBattleMusic();
+    } else if(msg.type === "evo-colors"){
+      if(msg.ms > 0) startEvoColors(msg.ms, true);
+      else stopEvoColors(true);
     }
   }
   function morphNode(target, source){
