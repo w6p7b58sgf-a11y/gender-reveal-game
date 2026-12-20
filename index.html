@@ -76,6 +76,7 @@
   .btn.secondary{background:#fff;color:var(--ink);border:3px solid var(--line)}
   .btn.secondary:hover{background:#ffe9a8}
   .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn[hidden]{display:none!important}
   .hint{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.55}
   .err{color:var(--red);font-size:13px;min-height:20px;margin-top:12px;line-height:1.5}
   .shake{animation:shake .4s}
@@ -243,7 +244,7 @@
   /* professor intro */
   .prof-layout{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center}
   @media(max-width:640px){.prof-layout{grid-template-columns:1fr;text-align:center}}
-  .prof-sprite{width:min(190px,58vw)!important;margin:0 auto}
+  .prof-sprite{width:min(220px,64vw)!important;margin:0 auto;position:relative;z-index:2}
   .prof-sprite svg{width:100%;height:auto;display:block;shape-rendering:crispEdges}
   .prof-name{display:inline-block;background:var(--amber);color:#2a1a00;font-weight:700;
     border-radius:999px;padding:5px 14px;font-size:13px;margin-bottom:12px}
@@ -398,6 +399,14 @@
   .egg-glow{opacity:0;transition:opacity 1.6s ease}
   .egg-wrap.shining .egg-glow{opacity:1}
   .egg-wrap.shining svg{filter:drop-shadow(0 0 42px rgba(255,240,170,.98)) brightness(1.35)}
+  .egg-wrap.evo-blue svg{filter:drop-shadow(0 0 36px rgba(77,163,255,.95)) drop-shadow(0 0 64px rgba(77,163,255,.6)) brightness(1.18)}
+  .egg-wrap.evo-pink svg{filter:drop-shadow(0 0 36px rgba(255,111,174,.95)) drop-shadow(0 0 64px rgba(255,111,174,.6)) brightness(1.18)}
+  .cutscene.evo-blue{box-shadow:inset 0 0 90px rgba(77,163,255,.55)}
+  .cutscene.evo-pink{box-shadow:inset 0 0 90px rgba(255,111,174,.55)}
+  .cutscene.evo-blue::after,.cutscene.evo-pink::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:8;transition:background .16s ease}
+  .cutscene.evo-blue::after{background:radial-gradient(circle at 50% 62%,rgba(77,163,255,.46),rgba(77,163,255,.12) 55%,transparent 78%)}
+  .cutscene.evo-pink::after{background:radial-gradient(circle at 50% 62%,rgba(255,111,174,.46),rgba(255,111,174,.12) 55%,transparent 78%)}
   .egg-baby{width:min(168px,46vw);margin:0 auto;animation:babyBounce 1s ease-in-out infinite alternate}
   .egg-baby svg{width:100%;height:auto;display:block;shape-rendering:crispEdges;
     filter:drop-shadow(0 0 30px rgba(255,240,170,.9))}
@@ -427,12 +436,21 @@
   @media(max-width:560px){.turn-banner .btn{width:100%;white-space:normal}}
   .terminal.locked .term-lines{opacity:.38;pointer-events:none;filter:saturate(.4)}
   .terminal.locked .tword,.terminal.locked .tbracket{cursor:not-allowed}
-  .prof-map{background:
-      linear-gradient(90deg,rgba(43,47,43,.08) 0 2px,transparent 2px 44px),
-      linear-gradient(rgba(43,47,43,.08) 0 2px,transparent 2px 44px),
-      linear-gradient(180deg,#dff3ff 0 62%,#b7e3a8 62% 100%);
-    background-size:44px 44px,44px 44px,auto;border:4px solid var(--line);border-radius:16px;
-    padding:22px 10px 8px}
+  .prof-map{position:relative;overflow:hidden;
+    background:linear-gradient(180deg,
+      #eefaf7 0% 50%,
+      #d6f0ea 50% 58%,
+      #bce5dc 58% 66%,
+      #9ad2c7 66% 74%,
+      #72b5a9 74% 82%,
+      #4d9689 82% 91%,
+      #347c70 91% 100%);
+    border:4px solid var(--line);border-radius:16px;
+    padding:20px 10px 18px}
+  .prof-map::after{content:"";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    width:78%;height:42px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(232,252,243,.95) 0%,rgba(202,242,226,.9) 62%,rgba(148,214,194,.4) 100%);
+    box-shadow:0 0 0 3px rgba(255,255,255,.45);pointer-events:none;z-index:1}
   footer{max-width:900px;margin:14px auto 0;text-align:center;font-size:11.5px;font-weight:700;color:#173620;line-height:1.6;padding:0 8px}
 
   /* ===== remote Jackbox-style play ===== */
@@ -493,6 +511,28 @@
   .guest-story .gs-btns{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px}
   .guest-story .gs-btns .btn{margin-top:0}
   .guest-story .gs-status{font-size:13px;font-weight:700;color:#14532d;margin-top:12px;text-align:center}
+  .solo-bar{margin:0 0 14px;background:#eaf6ff;border:4px solid var(--line);border-radius:16px;padding:12px 16px;
+    box-shadow:0 6px 0 rgba(43,47,43,.18);font-size:13.5px;line-height:1.5}
+  .solo-bar[hidden]{display:none}
+  .solo-bar .sb-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;font-weight:700}
+  .solo-bar .sb-head button{background:#2e9e4f;color:#fff;border:3px solid var(--line);border-radius:10px;
+    font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;min-height:40px;cursor:pointer}
+  .solo-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .solo-pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+  .solo-pill.done{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .solo-pill.skip{background:#fef3c7;border-color:#d97706;color:#78350f}
+  .hack-skip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .hack-skip-row .btn{margin-top:0;flex:1 1 200px;font-size:13.5px;min-height:46px;padding:10px 14px}
+  .guest-hack{margin:0 0 14px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:4px solid var(--line);border-radius:18px;padding:20px 18px;
+    box-shadow:0 12px 0 rgba(43,47,43,.18), 0 24px 44px rgba(23,54,32,.25)}
+  .guest-hack[hidden]{display:none}
+  .guest-hack .gh-head{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;
+    font-size:12px;font-weight:700;letter-spacing:.06em;color:#b91c1c;margin-bottom:6px}
+  .guest-hack .gh-title{font-family:"VT323",monospace;font-size:38px;line-height:1;margin:0 0 10px}
+  .guest-hack .gh-done{background:#dcfce7;border:3px solid #16a34a;border-radius:14px;padding:18px 16px;text-align:center;color:#14532d}
+  .guest-hack .gh-done h3{font-family:"VT323",monospace;font-size:36px;margin:0 0 6px;font-weight:400}
+  .guest-hack .gh-done p{margin:6px 0;font-size:14px;line-height:1.55}
   .remote-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:#14231a;color:#fff;border:3px solid #f5b921;border-radius:14px;padding:13px 18px;
@@ -514,6 +554,46 @@
   <div class="ready-bar" id="readyBar" hidden aria-live="polite">
     <span id="readyBarText">Reading together: 0/0 ready</span>
     <button type="button" id="readyContinueBtn">Start main event together →</button>
+  </div>
+  <div class="solo-bar" id="soloBar" hidden aria-live="polite">
+    <div class="sb-head">
+      <span id="soloBarText">Nursery terminal: 0 / 0 remote players finished</span>
+      <button type="button" id="soloContinueBtn">Meet everyone &amp; continue →</button>
+    </div>
+    <div class="solo-pills" id="soloPills"></div>
+  </div>
+  <div class="guest-hack" id="guestHack" hidden aria-live="polite">
+    <div class="gh-head">
+      <span id="ghRound">PASSWORD 1 / 5</span>
+      <span id="ghSub">YOUR OWN DEVICE — NO WAITING FOR TURNS</span>
+    </div>
+    <div class="gh-title" id="ghTitle">Guess the password.</div>
+    <div id="ghBody">
+      <div class="terminal" id="ghTerminal">
+        <div class="term-head">
+          <div class="brand">BABYCO INDUSTRIES (TM) NURSERY DOOR TERMINAL</div>
+          <div class="req" id="ghReq">PASSWORD REQUIRED</div>
+          <div class="attempts" id="ghAttemptsLine">ATTEMPTS REMAINING: <span class="blocks" id="ghAttemptBlocks">■ ■ ■ ■</span></div>
+        </div>
+        <div class="term-body">
+          <div class="term-lines" id="ghTermLines"></div>
+          <div class="term-side">
+            <div class="operator">SOLO MODE<br><b id="ghOpName">YOU</b><br><span>play at your own pace</span></div>
+            <div class="term-log" id="ghTermLog" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="term-prompt"><span id="ghPromptText">&gt; </span><span class="cursor" aria-hidden="true"></span></div>
+      </div>
+      <div class="hack-skip-row">
+        <button type="button" class="btn secondary" id="ghSkipRoundBtn">Skip this password →</button>
+        <button type="button" class="btn secondary" id="ghSkipAllBtn">Skip to finish (meet everyone)</button>
+      </div>
+    </div>
+    <div class="gh-done" id="ghDone" hidden>
+      <h3 id="ghDoneTitle">You&rsquo;re through the door!</h3>
+      <p id="ghDoneMsg">Nice work! Hang tight while the rest of the family finishes before the next cutscene.</p>
+      <p id="ghDoneCount" style="font-weight:700"></p>
+    </div>
   </div>
   <div class="guest-story" id="guestStory" hidden aria-live="polite">
     <div class="gs-head">
@@ -671,6 +751,11 @@
             <input type="text" id="roomCodeDisplay" readonly aria-label="Room code to send to guests">
             <button class="btn secondary" id="copyRoomBtn" type="button">Copy room code</button>
           </div>
+          <label for="joinLinkDisplay">ONE-TAP JOIN LINK — TEXT OR PASTE INTO FACETIME CHAT</label>
+          <div class="join-link-row" style="margin-top:0">
+            <input type="text" id="joinLinkDisplay" readonly aria-label="Shareable join link for remote guests">
+            <button class="btn secondary" id="copyLinkBtn" type="button">Copy join link</button>
+          </div>
         </div>
         <p class="remote-status" id="hostRemoteStatus" aria-live="polite">Not hosting remotely yet — same-room play on this screen works either way.</p>
         <div class="remote-join-alt">
@@ -716,7 +801,11 @@
         <div class="term-prompt"><span id="promptText">&gt; </span><span class="cursor" aria-hidden="true"></span></div>
       </div>
 
-      <p class="howto"><b>Terminal rules, just like Professor Bea explained:</b> one password is hidden among <b>16 word options</b> in the symbol soup. On your turn, tap <b>one</b> word to guess it — <b>Likeness</b> tells you how many letters are correct <i>and</i> in the right spot, so compare the words and narrow it down. You can also tap the <b>other characters</b>: a bracket pair hiding in the symbols, like <b>[!@#]</b>, <b>(&amp;*)</b> or <b>{?}</b>, can <b>take away a wrong name</b> or refill your attempts. You have <b>4 attempts</b> per password; run out and that round <b>starts over</b> with the words mixed up and new ones shuffled in. <b>Turn rule:</b> the banner names who is next — <b>only that player may press anything</b>. After one tap, the terminal locks and the turn passes to the next player.</p>
+      <div class="hack-skip-row">
+        <button type="button" class="btn secondary" id="hostSkipRoundBtn">Skip this password →</button>
+        <button type="button" class="btn secondary" id="hostSkipAllBtn">Skip to finish (wait for everyone)</button>
+      </div>
+      <p class="howto"><b>Terminal rules:</b> one password is hidden among <b>16 word options</b> in the symbol soup. Tap a word to guess it — <b>Likeness</b> tells you how many letters are correct <i>and</i> in the right spot. Bracket pairs like <b>[!@#]</b>, <b>(&amp;*)</b> or <b>{?}</b> remove a wrong word or refill your 4 attempts. <b>Everyone plays simultaneously on their own device</b> — and you can skip any password or skip straight to the end whenever you like. We&rsquo;ll all wait and meet up together before each major cutscene!</p>
     </section>
 
     <!-- CUTSCENE: to Professor Bea / after the battle -->
@@ -851,12 +940,15 @@
         <div class="battle-text" id="battleText" aria-live="polite"></div>
         <div class="battle-menu" id="battleMenu"></div>
       </div>
+      <div class="hack-skip-row">
+        <button class="btn secondary" id="skipBattleBtn" type="button">Skip fight → go to the baby reveal</button>
+      </div>
 
     </section>
   </div>
   <div class="window" id="guestWindow" hidden>
     <!-- REMOTE GUEST JOIN (opened from the host's QR / join link) -->
-    <section class="stage active" id="stage-remotejoin">
+    <section class="stage" id="stage-remotejoin">
       <p class="kicker">remote party — you&rsquo;re joining from your own device</p>
       <h2>Join the party!</h2>
       <p class="sub">You&rsquo;re joining party <b id="remoteJoinCode">—</b> from this phone or iPad. Enter your name, cast your <b>boy-or-girl vote</b>, and you&rsquo;ll appear live in the host&rsquo;s lobby. When it&rsquo;s your turn, this device is the one that taps.</p>
@@ -930,7 +1022,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var round = null;             // {answer, candidates:[{word,state}], locked}
   var solved = [false,false,false,false,false];
   var elapsedSecs = 0, timerId = null;
-  var soundOn = true, audioCtx = null;
+  var soundOn = true, audioCtx = null, masterGain = null, activeMusicMode = "none";
   var hasRevealed = false;
 
   var FILES = [
@@ -999,10 +1091,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ================= sound ================= */
   function ac(){
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = soundOn ? 0.65 : 0;
+      masterGain.connect(audioCtx.destination);
+    }
     if(audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
+  function unlockAudio(){
+    try{
+      ac();
+      if(soundOn && activeMusicMode !== "none" && !musicTimer){
+        if(activeMusicMode === "nursery") startNurseryMusic();
+        else if(activeMusicMode === "professor") startProfessorMusic();
+        else if(activeMusicMode === "battle") startBattleMusic();
+        else if(activeMusicMode === "evolution") startEvolutionMusic();
+        else if(activeMusicMode === "route") startRouteMusic();
+      }
+    }catch(e){}
+  }
+  document.addEventListener("pointerdown", unlockAudio, {passive:true});
   function beep(freq, dur, type, vol, delay){
     if(typeof remoteBroadcast === "function") remoteBroadcast({type:"beep", f:freq, d:dur, t:type, v:vol, delay:delay || 0});
     if(!soundOn) return;
@@ -1012,14 +1122,68 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       o.type = type || "square"; o.frequency.value = freq;
       g.gain.setValueAtTime(vol || 0.045, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.1));
-      o.connect(g); g.connect(ctx.destination);
+      o.connect(g); g.connect(masterGain || ctx.destination);
       o.start(t); o.stop(t + (dur || 0.1));
+    }catch(e){}
+  }
+  function localNote(freq, dur, type, vol, delay){
+    if(!soundOn) return;
+    try{
+      var ctx = ac();
+      if(ctx.state === "suspended") return;
+      var t = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.03, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.12));
+      o.connect(g); g.connect(masterGain || ctx.destination);
+      o.start(t); o.stop(t + (dur || 0.12));
     }catch(e){}
   }
   function keyClick(){ beep(1200 + Math.random()*500, .035, "square", .018); }
   function denyBuzz(){ beep(160,.22,"sawtooth",.05); beep(120,.26,"sawtooth",.05,.05); }
   function grantChime(){ [659,880,1318].forEach(function(n,i){ beep(n,.16,"triangle",.07,i*.11); }); }
 
+  function babyGiggle(){
+    if(typeof remoteBroadcast === "function") remoteBroadcast({type:"baby-giggle"});
+    if(!soundOn) return;
+    try{
+      var ctx = ac();
+      var dest = masterGain || ctx.destination;
+      // Sweet, gentle, bubbly baby giggle ("he-he-hee!") with soft sine pitch bounces
+      var laughs = [
+        {t:0.00, f1:760, f2:1020, d:0.11, v:0.08},
+        {t:0.15, f1:840, f2:1180, d:0.12, v:0.09},
+        {t:0.31, f1:920, f2:1310, d:0.16, v:0.095},
+        {t:0.54, f1:820, f2:1060, d:0.10, v:0.065},
+        {t:0.68, f1:900, f2:1220, d:0.15, v:0.075}
+      ];
+      laughs.forEach(function(l){
+        var st = ctx.currentTime + l.t;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(l.f1, st);
+        o.frequency.exponentialRampToValueAtTime(l.f2, st + l.d * 0.45);
+        o.frequency.exponentialRampToValueAtTime(l.f1 * 1.08, st + l.d);
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(l.v, st + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + l.d);
+        o.connect(g); g.connect(dest);
+        o.start(st); o.stop(st + l.d + 0.02);
+
+        // Soft sparkle overtone
+        var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = "triangle";
+        o2.frequency.setValueAtTime(l.f1 * 2, st);
+        o2.frequency.exponentialRampToValueAtTime(l.f2 * 1.9, st + l.d * 0.5);
+        g2.gain.setValueAtTime(0.0001, st);
+        g2.gain.exponentialRampToValueAtTime(l.v * 0.16, st + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.0001, st + l.d * 0.85);
+        o2.connect(g2); g2.connect(dest);
+        o2.start(st); o2.stop(st + l.d + 0.02);
+      });
+    }catch(e){}
+  }
   function kidsYell(){
     if(typeof remoteBroadcast === "function") remoteBroadcast({type:"kids"});
     if(!soundOn) return;
@@ -1088,7 +1252,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     soundOn = !soundOn;
     this.textContent = soundOn ? "SOUND ON" : "SOUND OFF";
     this.setAttribute("aria-pressed", String(soundOn));
-    if(soundOn) beep(880,.08);
+    if(masterGain && audioCtx) masterGain.gain.setTargetAtTime(soundOn ? 0.65 : 0, audioCtx.currentTime, 0.03);
+    if(soundOn){
+      unlockAudio();
+      beep(880,.08);
+    } else {
+      if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+    }
   });
 
   /* ================= navigation ================= */
@@ -1126,6 +1296,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : "Point a phone camera at the code to get the party code, then check in on this screen — or host a remote party below and guests join from their own phones, anywhere.";
     var roomBox = $("roomCodeDisplay");
     if(roomBox && typeof remoteRoomId !== "undefined" && remoteRoomId) roomBox.value = remoteRoomId;
+    var linkBox = $("joinLinkDisplay");
+    if(linkBox) linkBox.value = joinUrl || "";
     try{
       if(typeof qrcode !== "function") throw new Error("no qr lib");
       var qr = qrcode(0, "M");
@@ -1157,6 +1329,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderRoster();
     show("lobby");
     grantChime();
+    if(typeof startNurseryMusic === "function") startNurseryMusic();
   }
 
   $("lockBtn").addEventListener("click", function(){
@@ -1363,47 +1536,69 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function currentPlayer(){
     return guests.length ? guests[operatorIdx % guests.length] : null;
   }
+  var soloMode = true;            /* everyone plays the terminal at once on their own device */
+  var hostHackDone = false;
+  var soloProgress = {};        /* host: peerId -> {round, done, skipped, guesses, lockouts} */
   function renderOperator(){
     var g = currentPlayer();
-    $("operatorName").textContent = g ? g.name : "—";
-    $("operatorVote").textContent = g ? ("voted Team " + (g.vote === "boy" ? "Boy" : "Girl")) : "";
+    $("operatorName").textContent = soloMode ? (remoteMode === "host" ? "HOST / GROUP" : (g ? g.name : "FAMILY")) : (g ? g.name : "—");
+    $("operatorVote").textContent = soloMode ? "all devices play at once" : (g ? ("voted Team " + (g.vote === "boy" ? "Boy" : "Girl")) : "");
     var who = $("turnWho"), rule = $("turnRule"), btn = $("turnReadyBtn");
-    if(who && g){
-      if(round && round.locked){
-        who.textContent = "Terminal locked\u2026";
-        rule.innerHTML = "Hold on, family \u2014 <b>nobody taps</b> until the screen names the next player.";
-        btn.disabled = true;
-        btn.textContent = "\u2026";
-      } else if(turnUnlocked){
-        who.textContent = g.name + ", it\u2019s your turn!";
-        rule.innerHTML = "<b>Only " + esc(g.name) + " may tap now</b> — one word, or one bracket pair in the symbols. Then the terminal locks and the turn passes on.";
-        btn.disabled = true;
-        btn.textContent = g.name + " is at the terminal\u2026";
-      } else {
-        who.textContent = "Next player: " + g.name;
-        rule.innerHTML = (g.remoteId
-          ? "<b>" + esc(g.name) + "</b>, unlock your turn on your own device. "
-          : "Pass the device to <b>" + esc(g.name) + "</b>. ") +
-          "<b>Only " + esc(g.name) +
-          " may press anything</b> — everyone else, hands off: cheer and shout ideas instead.";
-        btn.disabled = false;
-        btn.textContent = "I\u2019m " + g.name + " \u2014 unlock my turn";
+    if(who){
+      if(soloMode){
+        if(hostHackDone){
+          who.textContent = "You\u2019re through the door!";
+          rule.innerHTML = "Waiting for everyone to finish before the next cutscene. You can continue together anytime above.";
+          if(btn){ btn.hidden = true; btn.disabled = true; }
+        } else if(round && round.locked){
+          who.textContent = "Password " + (roundIdx + 1) + " / 5 — unlocked!";
+          rule.innerHTML = "Moving on to the next password\u2026";
+          if(btn){ btn.hidden = true; btn.disabled = true; }
+        } else {
+          who.textContent = "Everyone plays at once! · Password " + (roundIdx + 1) + " / 5";
+          rule.innerHTML = "Each remote guest has their <b>own terminal</b> on their phone/iPad. Finish all 5 — or skip anytime — and we\u2019ll all meet up before the next cutscene.";
+          if(btn){ btn.hidden = true; btn.disabled = true; }
+        }
+      } else if(g){
+        if(btn) btn.hidden = false;
+        if(round && round.locked){
+          who.textContent = "Terminal locked\u2026";
+          rule.innerHTML = "Hold on, family \u2014 <b>nobody taps</b> until the screen names the next player.";
+          btn.disabled = true;
+          btn.textContent = "\u2026";
+        } else if(turnUnlocked){
+          who.textContent = g.name + ", it\u2019s your turn!";
+          rule.innerHTML = "<b>Only " + esc(g.name) + " may tap now</b> — one word, or one bracket pair in the symbols. Then the terminal locks and the turn passes on.";
+          btn.disabled = true;
+          btn.textContent = g.name + " is at the terminal\u2026";
+        } else {
+          who.textContent = "Next player: " + g.name;
+          rule.innerHTML = (g.remoteId
+            ? "<b>" + esc(g.name) + "</b>, unlock your turn on your own device. "
+            : "Pass the device to <b>" + esc(g.name) + "</b>. ") +
+            "<b>Only " + esc(g.name) +
+            " may press anything</b> — everyone else, hands off: cheer and shout ideas instead.";
+          btn.disabled = false;
+          btn.textContent = "I\u2019m " + g.name + " \u2014 unlock my turn";
+        }
       }
     }
     var term = $("terminal");
-    var waitRemote = (typeof remoteMode !== "undefined" && remoteMode === "host" && g && !!g.remoteId && !executingRemoteAction);
+    var waitRemote = !soloMode && (typeof remoteMode !== "undefined" && remoteMode === "host" && g && !!g.remoteId && !executingRemoteAction);
+    var active = soloMode ? (!hostHackDone && !(round && round.locked)) : turnUnlocked;
     if(term){
-      term.classList.toggle("locked", !turnUnlocked);
+      term.classList.toggle("locked", soloMode ? hostHackDone : !turnUnlocked);
       term.classList.toggle("host-remote-wait", waitRemote);
     }
     var banner = $("turnBanner");
     if(banner) banner.classList.toggle("host-remote-wait", waitRemote);
     document.querySelectorAll("#termLines .tword, #termLines .tbracket").forEach(function(el){
-      el.disabled = !turnUnlocked;
+      el.disabled = !active;
     });
     if(typeof updateRemoteBar === "function") updateRemoteBar();
   }
   function lockTurn(nextPlayer){
+    if(soloMode){ renderOperator(); return; }
     turnUnlocked = false;
     if(nextPlayer && guests.length) operatorIdx = (operatorIdx + 1) % guests.length;
     renderOperator();
@@ -1444,7 +1639,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("hackKicker").textContent = "the nursery door terminal — crack the password";
     $("hackTitle").textContent = f.title;
     $("termReq").textContent = f.req;
-    turnUnlocked = false;
+    turnUnlocked = !!soloMode;
     renderAttempts();
     buildTerminalLines();
     renderOperator();
@@ -1453,8 +1648,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     log(mixedLengths
       ? "&gt; One password hidden among " + CANDIDATES + " options in the soup (shortlist names included!)."
       : "&gt; One " + answer.length + "-letter password hidden among " + CANDIDATES + " options in the soup.");
-    log("&gt; Next player: " + esc((currentPlayer() || {}).name || "Player") +
-        ". Only they may tap \u2014 party, shout your ideas, hands off the screen!");
+    log(soloMode
+      ? "&gt; Password " + (roundIdx + 1) + " of 5 — tap any word to guess, or skip anytime!"
+      : "&gt; Next player: " + esc((currentPlayer() || {}).name || "Player") +
+          ". Only they may tap \u2014 party, shout your ideas, hands off the screen!");
   }
 
   function buildTerminalLines(){
@@ -1532,7 +1729,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     keyClick();
     totalGuesses++;
     var operator = guests[operatorIdx % guests.length];
-    log("&gt; [" + esc(operator ? operator.name : "Player") + "] " + cand.word);
+    log(soloMode
+      ? "&gt; " + cand.word
+      : "&gt; [" + esc(operator ? operator.name : "Player") + "] " + cand.word);
     setPrompt(cand.word);
 
     if(cand.word === round.answer){
@@ -1546,14 +1745,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       grantChime();
       burst(26, $("terminal"));
       setTimeout(function(){
+        if(hostHackDone) return;
         roundIdx++;
         if(roundIdx < 5){
           operatorIdx = (operatorIdx + 1) % Math.max(1, guests.length);
           startRound();
         } else {
-          startPreCutscene();
+          finishHostHack(false);
         }
-      }, reduced ? 500 : 2600);
+      }, reduced ? 500 : 2000);
       return;
     }
 
@@ -1583,7 +1783,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         attempts = 4;
         renderAttempts();
         buildTerminalLines();
-        turnUnlocked = false;
+        turnUnlocked = !!soloMode;
         renderOperator();
         setPrompt("");
         round.locked = false;
@@ -1596,12 +1796,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         } else {
           log("&gt; The system whispers: \"" + round.answer.slice(0, 2) + "…\" — you've got this, family.", "warnlog");
         }
-        log("&gt; Next player: " + esc((currentPlayer() || {}).name || "Player") + ". Only they may tap!");
+        if(!soloMode) log("&gt; Next player: " + esc((currentPlayer() || {}).name || "Player") + ". Only they may tap!");
         grantChime();
       }, reduced ? 800 : 3400);
     } else {
-      log("&gt; " + attempts + (attempts === 1 ? " attempt" : " attempts") + " left. Next player: " +
-          esc((currentPlayer() || {}).name || "Player") + " \u2014 only they may tap!");
+      log(soloMode
+        ? "&gt; " + attempts + (attempts === 1 ? " attempt" : " attempts") + " left — keep guessing or skip anytime."
+        : "&gt; " + attempts + (attempts === 1 ? " attempt" : " attempts") + " left. Next player: " +
+            esc((currentPlayer() || {}).name || "Player") + " \u2014 only they may tap!");
     }
   }
 
@@ -1630,7 +1832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     setPrompt("");
     lockTurn(true);
-    log("&gt; Turn over. Next player: " + esc((currentPlayer() || {}).name || "Player") +
+    if(!soloMode) log("&gt; Turn over. Next player: " + esc((currentPlayer() || {}).name || "Player") +
         " \u2014 only they may tap!");
   }
 
@@ -1640,6 +1842,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     resetProfessor();
     show("intro");
     grantChime();
+    if(typeof startProfessorMusic === "function") startProfessorMusic();
     if(typeof openStoryBarrier === "function"){
       openStoryBarrier(
         "intro",
@@ -1650,11 +1853,64 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       );
     }
   });
+  function finishHostHack(skipped){
+    if(hostHackDone) return;
+    hostHackDone = true;
+    turnUnlocked = false;
+    if(round) round.locked = true;
+    renderOperator();
+    if(skipped) log("&gt; Skipped to the finish line! Waiting for everyone else before the next cutscene.", "warnlog");
+    else log("&gt; All 5 passwords cleared! Waiting for everyone else before the next cutscene.", "grant");
+    var skipR = $("hostSkipRoundBtn"), skipA = $("hostSkipAllBtn");
+    if(skipR) skipR.disabled = true;
+    if(skipA) skipA.disabled = true;
+    updateSoloBar();
+    var rg = onlineRemoteGuests();
+    var allDone = rg.every(function(g){
+      var p = soloProgress[g.remoteId];
+      return p && p.done;
+    });
+    if(remoteMode !== "host" || rg.length === 0 || allDone){
+      advanceAfterHack();
+    }
+  }
+  function advanceAfterHack(){
+    if(activeStage() !== "hack") return;
+    if($("soloBar")) $("soloBar").hidden = true;
+    if(remoteMode === "host") remoteBroadcast({type:"hack-end"});
+    startPreCutscene();
+  }
+  $("hostSkipRoundBtn").addEventListener("click", function(){
+    if(activeStage() !== "hack" || hostHackDone) return;
+    keyClick();
+    solved[roundIdx] = false;
+    log("&gt; Skipped " + FILES[roundIdx].file + ".", "warnlog");
+    roundIdx++;
+    if(roundIdx < 5){
+      startRound();
+    } else {
+      finishHostHack(true);
+    }
+  });
+  $("hostSkipAllBtn").addEventListener("click", function(){
+    if(activeStage() !== "hack" || hostHackDone) return;
+    keyClick();
+    finishHostHack(true);
+  });
+  $("soloContinueBtn").addEventListener("click", function(){
+    keyClick();
+    advanceAfterHack();
+  });
   function startHacking(){
     if(typeof closeStoryBarrier === "function") closeStoryBarrier(true);
-    roundIdx = 0; lockouts = 0; totalGuesses = 0; operatorIdx = 0; turnUnlocked = false;
+    roundIdx = 0; lockouts = 0; totalGuesses = 0; operatorIdx = 0; turnUnlocked = !!soloMode;
+    hostHackDone = false;
+    soloProgress = {};
     solved = [false,false,false,false,false];
     $("termLog").innerHTML = "";
+    var skipR = $("hostSkipRoundBtn"), skipA = $("hostSkipAllBtn");
+    if(skipR) skipR.disabled = false;
+    if(skipA) skipA.disabled = false;
     elapsedSecs = 0;
     if(timerId) clearInterval(timerId);
     timerId = setInterval(function(){ elapsedSecs++; }, 1000);
@@ -1662,6 +1918,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     show("hack");
     log("&gt; BABYCO NURSERY DOOR TERMINAL v2.7 — party of " + guests.length + " connected.");
     startRound();
+    if(typeof startNurseryMusic === "function") startNurseryMusic();
+    if(typeof nurseryHealChime === "function") nurseryHealChime();
+    if(remoteMode === "host"){
+      onlineRemoteGuests().forEach(function(g){
+        soloProgress[g.remoteId] = {round:1, done:false, skipped:false, guesses:0, lockouts:0};
+      });
+      remoteBroadcast({
+        type:"hack-start",
+        answers:answers.slice(),
+        customNames:customNames.slice(),
+        files:FILES.map(function(f){ return {label:f.label, file:f.file, bank:f.bank, title:f.title, req:f.req}; })
+      });
+      updateSoloBar();
+    }
     grantChime();
   }
 
@@ -1783,9 +2053,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(side){
       if(style==="long"){ rect(4,2,10,2,"H"); rect(10,3,4,11,"H"); }
       else if(style==="prof"){
-        /* long flowing hair + bee antennae */
+        /* long flowing hair */
         rect(4,2,10,2,"H"); rect(10,3,4,11,"H");
-        px(4,1,"H"); px(3,0,"A"); px(10,1,"H"); px(11,0,"A");
       }
       else if(style==="bun"){
         rect(10,0,3,2,"H"); rect(4,2,9,2,"H"); rect(11,3,2,4,"H");
@@ -1798,7 +2067,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       else { rect(4,2,9,2,"H"); rect(10,3,3,5,"H"); }
       rect(6,6,1,2,"e"); px(5,8,"R"); px(4,8,"M"); px(3,7,"S");
-      if(style==="prof"){ px(5,5,"e"); px(7,5,"e"); px(5,8,"e"); px(7,8,"e"); }
     } else if(dir==="up"){
       if(style==="cap"){ rect(4,2,9,5,"C"); rect(4,7,9,3,"H"); }
       else if(style==="baby"){
@@ -1808,16 +2076,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       else {
         if(style==="bun") rect(7,0,3,2,"H");
-        if(style==="prof"){ px(3,0,"A"); px(4,1,"H"); px(12,0,"A"); px(11,1,"H"); }
+        if(style==="prof"){ /* no antennae */ }
         rect(4,2,9,8,"H");
         if(style==="long" || style==="prof") rect(3,3,11,8,"H");
       }
     } else {
       if(style==="long"){ rect(4,2,9,2,"H"); rect(3,3,2,10,"H"); rect(12,3,2,10,"H"); }
       else if(style==="prof"){
-        /* long hair down both sides + bee antennae */
+        /* long hair down both sides */
         rect(4,2,9,2,"H"); rect(3,3,2,11,"H"); rect(12,3,2,11,"H");
-        px(3,0,"A"); px(4,1,"H"); px(12,0,"A"); px(11,1,"H");
       }
       else if(style==="bun"){
         rect(7,0,3,2,"H"); rect(4,2,9,2,"H"); rect(4,4,1,3,"H"); rect(12,4,1,3,"H");
@@ -1831,15 +2098,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else { rect(4,2,9,2,"H"); rect(4,4,2,2,"H"); rect(11,4,2,2,"H"); }
       rect(6,6,1,2,"e"); rect(10,6,1,2,"e");
       px(5,8,"R"); px(11,8,"R"); px(8,8,"M");
-      if(style==="prof"){ px(5,5,"e"); px(7,5,"e"); px(5,8,"e"); px(7,8,"e"); px(9,5,"e"); px(11,5,"e"); px(9,8,"e"); px(11,8,"e"); px(8,6,"e"); }
     }
     var rows = g.map(function(r){ return r.join(""); });
     if(dir==="right") rows = rows.map(function(r){ return r.split("").reverse().join(""); });
     return rows;
   }
   function spriteSVG(rows, palette, cls){
-    var h = rows.length, w = 0, byFill = {};
+    var h = rows.length, w = 0, byFill = {}, outline = "";
     rows.forEach(function(r){ w = Math.max(w, r.length); });
+    function solid(xx, yy){
+      if(yy < 0 || yy >= h) return false;
+      var row = rows[yy];
+      if(xx < 0 || xx >= row.length) return false;
+      var ch = row.charAt(xx);
+      return ch !== "." && ch !== " ";
+    }
     rows.forEach(function(row, yy){
       for(var xx=0;xx<row.length;xx++){
         var ch = row.charAt(xx);
@@ -1847,14 +2120,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var fill = palette[ch] || "#ffffff";
         if(!byFill[fill]) byFill[fill] = "";
         byFill[fill] += "M" + xx + " " + yy + "h1.02v1.02h-1.02z";
+        // Authentic 16-bit GBA FireRed / Zelda dark pixel outline on exposed edges
+        if(!solid(xx-1, yy)) outline += "M" + (xx-0.45) + " " + yy + "h0.52v1.02h-0.52z";
+        if(!solid(xx+1, yy)) outline += "M" + (xx+0.95) + " " + yy + "h0.52v1.02h-0.52z";
+        if(!solid(xx, yy-1)) outline += "M" + xx + " " + (yy-0.45) + "h1.02v0.52h-1.02z";
+        if(!solid(xx, yy+1)) outline += "M" + xx + " " + (yy+0.95) + "h1.02v0.52h-1.02z";
       }
     });
+    var outlinePath = outline ? '<path d="' + outline + '" fill="#2c2119" opacity="0.92"/>' : "";
     var paths = Object.keys(byFill).map(function(fill){
       return '<path d="' + byFill[fill] + '" ' +
         (fill === "ACCENT" ? 'style="fill:var(--accent)"' : 'fill="' + fill + '"') + '/>';
     }).join("");
-    return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' ' + h +
-      '" preserveAspectRatio="none" aria-hidden="true">' + paths + '</svg>';
+    return '<svg class="' + cls + '" viewBox="-0.6 -0.6 ' + (w + 1.2) + ' ' + (h + 1.2) +
+      '" preserveAspectRatio="none" aria-hidden="true">' + outlinePath + paths + '</svg>';
   }
   function overworldSprite(def, dir){
     return spriteSVG(overworldRows(def, dir || "down", 0), def.palette, "");
@@ -1876,11 +2155,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {label:"Fonz (Father)", height:94, style:"short",
        palette:{H:"#241408",S:"#c79977",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#14b8a6",A:"#0f766e",P:"#1e3a5f",F:"#111827"}},
       {label:"Cindy (Mom)", height:90, style:"long", dress:true,
-       palette:{H:"#1c1008",S:"#d6ad8c",e:"#160b03",M:"#8a3324",R:"#e08a6d",T:"#f59e0b",A:"#b45309",F:"#7c2d12"}},
+       palette:{H:"#1c1008",S:"#d6ad8c",e:"#160b03",M:"#8a3324",R:"#e08a6d",T:"#7dd3fc",A:"#38bdf8",F:"#1e3a5f"}},
       {label:"Alex (oldest son)", height:80, style:"cap",
        palette:{H:"#241408",S:"#cc9f7d",e:"#160b03",M:"#5b2d16",R:"#d18a63",T:"#22c55e",A:"#15803d",P:"#374151",F:"#111827",C:"#1d4ed8"}},
-      {label:"Ayanna (oldest daughter)", height:77, style:"bun", dress:true,
-       palette:{H:"#2b1608",S:"#dcb696",e:"#160b03",M:"#8a3324",R:"#e09a76",T:"#a78bfa",A:"#7c3aed",F:"#4c1d95"}},
+      {label:"Ayanna (oldest daughter)", height:77, style:"bun",
+       palette:{H:"#2b1608",S:"#dcb696",e:"#160b03",M:"#8a3324",R:"#e09a76",T:"#a78bfa",A:"#7c3aed",P:"#2563eb",F:"#312e81"}},
       {label:"Matheo (middle son)", height:69, style:"short",
        palette:{H:"#160b03",S:"#c79977",e:"#160b03",M:"#5b2d16",R:"#c97b5a",T:"#fb923c",A:"#c2410c",P:"#14532d",F:"#111827"}},
       {label:"Lumi (young son)", height:61, style:"short",
@@ -1894,8 +2173,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function profDef(){
     return {label:"Professor Bea", height:92, style:"prof",
-      palette:{H:"#241408",S:"#a96f3f",e:"#160b03",M:"#8a3324",R:"#e08a6d",
-        T:"#f5b921",A:"#f5b921",W:"#f4f6f2",G:"#dbeafe",P:"#2b2f4a",F:"#111827"}};
+      palette:{H:"#2f1c14",S:"#a96f3f",e:"#160b03",M:"#a3434a",R:"#e89aa4",
+        T:"#16a34a",A:"#a78bfa",W:"#faf9fd",G:"#ede9fe",P:"#15803d",F:"#4c1d95"}};
   }
   function daycareDefs(){
     return [
@@ -1912,56 +2191,179 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function T(x,y,text,size,fill){ return '<text x="'+x+'" y="'+y+'" font-family="monospace" font-weight="bold" font-size="'+size+'" fill="'+fill+'" text-anchor="middle">'+text+'</text>'; }
     var x, y;
     if(kind === "outdoor"){
+      // FireRed-style soft teal-green meadow with subtle grass tufts
       for(y=0;y<360;y+=40) for(x=0;x<800;x+=40)
-        s += R(x,y,40,40, ((x+y)/40)%2 ? "#8fd07a" : "#7fbf5f");
-      s += R(0,0,800,54,"#bfe8ff") + R(70,14,90,22,"#ffffff") + R(520,10,110,24,"#ffffff") + R(690,16,70,18,"#ffffff");
-      s += R(0,196,800,92,"#e7c98f") + R(0,196,800,8,"#c9a35f") + R(0,280,800,8,"#c9a35f");
-      for(x=24;x<800;x+=72) s += R(x,226,26,10,"#d9b878");
-      s += R(648,84,128,104,"#fff7e6") + R(636,62,152,28,"#b91c1c") + R(696,132,34,56,"#7c4a21") +
-           R(662,104,26,26,"#bfe8ff") + R(736,104,26,26,"#bfe8ff") + T(712,54,"HOME",20,"#173620");
-      [[52,96],[150,76],[268,100],[420,78],[548,98],[96,300],[330,308],[600,304]].forEach(function(pt){
-        s += R(pt[0]+14,pt[1]+34,12,26,"#7c4a21") + R(pt[0],pt[1],40,40,"#2e7d32") +
-             R(pt[0]+8,pt[1]-12,24,18,"#43a047") + R(pt[0]+6,pt[1]+8,8,8,"#66bb6a");
+        s += R(x,y,40,40, ((x+y)/40)%2 ? "#7ec896" : "#73be8b");
+      // Tiny grass tuft accents
+      [[34,118],[120,140],[240,126],[370,136],[480,118],[590,144],[170,312],[290,336],[420,310],[510,334],[660,316]].forEach(function(gt){
+        s += R(gt[0],gt[1],4,6,"#52946a") + R(gt[0]+6,gt[1]+2,4,4,"#52946a") + R(gt[0]+2,gt[1]-2,4,4,"#9be0b0");
       });
-      for(x=18;x<800;x+=46){ s += R(x,168,6,26,"#ffffff"); }
-      s += R(0,176,800,6,"#e5e7eb");
-      [[120,318,"#ff6fae"],[210,332,"#facc15"],[470,322,"#ffffff"],[560,336,"#ff6fae"],[700,318,"#facc15"]].forEach(function(f){
-        s += R(f[0],f[1],10,10,f[2]) + R(f[0]+3,f[1]+10,4,10,"#2e7d32");
+      // Soft sky horizon + pixel clouds
+      s += R(0,0,800,56,"#8fd3f4") + R(0,44,800,12,"#bce9ff") + R(0,54,800,4,"#52946a");
+      [[64,14,88,20],[280,10,72,16],[490,12,110,22],[680,16,76,18]].forEach(function(c){
+        s += R(c[0],c[1]+4,c[2],c[3],"#e6f7ff") + R(c[0]+8,c[1],c[2]-16,c[3]-2,"#ffffff");
+      });
+      // Chunky FireRed wooden post fence along the upper meadow
+      for(x=12;x<612;x+=24){
+        s += R(x,158,12,30,"#4b311b") + R(x+2,160,8,24,"#8b5a2b") + R(x+2,160,4,10,"#b97d42") + R(x+2,180,8,4,"#5a391a");
+      }
+      s += R(12,168,596,6,"#6d4522") + R(12,170,596,2,"#b97d42");
+      // Shimmering FireRed pond with crisp dirt/stone rim
+      s += R(296,74,128,74,"#5a391a") + R(300,78,120,66,"#b8915a") + R(306,84,108,54,"#5fa8e8") +
+           R(306,84,108,6,"#3d7ec2") + R(318,96,28,5,"#bce3ff") + R(360,114,34,5,"#bce3ff") + R(324,120,14,4,"#e8f7ff");
+      // Warm beveled dirt/sand path where the family walks
+      s += R(0,192,800,4,"#5a391a") + R(0,196,800,90,"#ecd29d") + R(0,196,800,8,"#cfa760") +
+           R(0,278,800,8,"#cfa760") + R(0,286,800,4,"#5a391a");
+      for(x=24;x<800;x+=76) s += R(x,224,26,8,"#dfbf82") + R(x+32,248,18,6,"#dfbf82");
+      // Cozy FireRed-style two-story colonial HOME (classic siding, shutters, brick chimney)
+      var hx = 626, hy = 58;
+      // Ground shadow + stone foundation
+      s += R(hx+6,hy+128,136,10,"rgba(24,48,32,.22)");
+      // Brick chimney on right side of roof + tiny cozy smoke puffs
+      s += R(hx+112,hy-12,18,32,"#2c2119") + R(hx+115,hy-9,12,26,"#9a3b2e") +
+           R(hx+110,hy-14,22,6,"#2c2119") + R(hx+112,hy-12,18,3,"#b84a39") +
+           R(hx+122,hy-22,8,6,"#e8f7ff") + R(hx+128,hy-30,10,6,"#ffffff");
+      // Clapboard cream walls with crisp dark outline + horizontal siding lines
+      s += R(hx+8,hy+40,128,90,"#2c2119") + R(hx+12,hy+44,120,82,"#f8f1e1");
+      for(y=hy+54;y<hy+122;y+=10) s += R(hx+12,y,120,1,"#e6d8be");
+      // Subtle stone foundation strip
+      s += R(hx+12,hy+118,120,8,"#9ca3af") + R(hx+12,hy+118,120,2,"#cbd5e1");
+      // Classic slate-gray gabled shingle roof
+      s += R(hx-2,hy+6,148,38,"#2c2119") + R(hx+2,hy+10,140,30,"#4b5563");
+      for(y=hy+18;y<hy+38;y+=8) s += R(hx+2,y,140,2,"#374151");
+      s += R(hx+2,hy+10,140,4,"#6b7280") + R(hx+10,hy+6,124,4,"#9ca3af");
+      // Helper for symmetrical colonial windows with dark green shutters
+      function colWin(wx,wy){
+        return R(wx-6,wy,6,22,"#2c2119") + R(wx-5,wy+1,4,20,"#1e5631") +
+               R(wx+22,wy,6,22,"#2c2119") + R(wx+23,wy+1,4,20,"#1e5631") +
+               R(wx,wy,22,22,"#2c2119") + R(wx+2,wy+2,18,18,"#bfe8ff") +
+               R(wx+2,wy+2,18,4,"#e8f7ff") + R(wx+10,wy+2,2,18,"#ffffff") + R(wx+2,wy+10,18,2,"#ffffff") +
+               R(wx-2,wy+22,26,3,"#d6cbb5");
+      }
+      // 3 upstairs windows + 2 downstairs windows flanking the front door
+      s += colWin(hx+24,hy+52) + colWin(hx+61,hy+52) + colWin(hx+98,hy+52);
+      s += colWin(hx+24,hy+88) + colWin(hx+98,hy+88);
+      // Warm paneled front door with white colonial trim + brass knob + stone stoop
+      s += R(hx+56,hy+82,32,44,"#ffffff") + R(hx+58,hy+86,28,40,"#2c2119") +
+           R(hx+61,hy+89,22,35,"#7c4a21") + R(hx+64,hy+93,7,10,"#5a3416") + R(hx+73,hy+93,7,10,"#5a3416") +
+           R(hx+64,hy+107,7,12,"#5a3416") + R(hx+73,hy+107,7,12,"#5a3416") +
+           R(hx+78,hy+104,3,3,"#f5c542") +
+           R(hx+52,hy+124,40,6,"#2c2119") + R(hx+54,hy+125,36,4,"#cbd5e1");
+      // FireRed-style wood nameplate sign
+      s += R(hx+38,hy-12,64,20,"#2c2119") + R(hx+41,hy-9,58,14,"#fff8e1") + T(hx+70,hy+2,"HOME",12,"#2c2119");
+      // Layered conical FireRed pine trees
+      function pineTree(tx,ty){
+        return R(tx+14,ty+42,14,18,"#4b311b") + R(tx+16,ty+42,10,16,"#7c4a21") +
+               R(tx-2,ty+24,46,20,"#1c3d24") + R(tx+2,ty+26,38,16,"#2e7d32") + R(tx+4,ty+26,18,8,"#4ca650") +
+               R(tx+4,ty+10,34,18,"#1c3d24") + R(tx+8,ty+12,26,14,"#388e3c") + R(tx+10,ty+12,12,7,"#66bb6a") +
+               R(tx+11,ty-2,20,16,"#1c3d24") + R(tx+14,ty+1,14,11,"#43a047") + R(tx+15,ty+1,7,6,"#81c784");
+      }
+      [[34,86],[112,74],[198,88],[468,78],[548,92],[80,294],[332,298],[596,294]].forEach(function(pt){
+        s += pineTree(pt[0],pt[1]);
+      });
+      // FireRed-style flower clusters
+      function flowerCluster(fx,fy,col){
+        return R(fx,fy+6,18,8,"#2e7d32") +
+               R(fx+2,fy,6,6,col) + R(fx+4,fy+2,2,2,"#fff5b8") +
+               R(fx+10,fy+2,6,6,col) + R(fx+12,fy+4,2,2,"#fff5b8");
+      }
+      [[154,132,"#e84a5f"],[262,128,"#facc15"],[442,134,"#ff6fae"],
+       [136,320,"#ff6fae"],[224,332,"#facc15"],[458,318,"#e84a5f"],[538,332,"#ff6fae"],[700,318,"#facc15"]].forEach(function(f){
+        s += flowerCluster(f[0],f[1],f[2]);
       });
       return s + "</svg>";
     }
     for(y=92;y<360;y+=40) for(x=0;x<800;x+=40)
       s += R(x,y,40,40, ((x+y)/40)%2 ? "#fdf6e3" : "#dff0e4");
-    s += R(0,0,800,92,"#cdeeda") + R(0,84,800,10,"#7fb69a");
-    for(x=36;x<760;x+=128) s += R(x,16,72,52,"#bfe8ff") + R(x,16,72,6,"#ffffff") + R(x+33,16,6,52,"#ffffff");
-    s += R(330,20,140,34,"#ffffff") + T(400,43,"+ HOSPITAL",19,"#b91c1c");
+    s += R(0,0,800,92,"#cbead7") + R(0,0,800,6,"#e6f7ec") + R(0,84,800,10,"#7fb69a") + R(0,92,800,3,"#527966");
+    // Symmetrical GBA-style windows placed cleanly away from the door
+    (kind === "hospital" ? [40,160,688] : [160,568,688]).forEach(function(wx){
+      s += R(wx-3,13,78,58,"#527966") + R(wx,16,72,52,"#bfe8ff") +
+           R(wx+8,22,18,12,"#e8f7ff") + R(wx,16,72,6,"#ffffff") +
+           R(wx+33,16,6,52,"#ffffff") + R(wx,40,72,5,"#ffffff");
+    });
+    function gbaSign(label){
+      var sx = 270, sy = 8, sw = 260, sh = 78;
+      var out = "";
+      // Wall drop shadow
+      out += R(sx+4,sy+6,sw,sh,"rgba(28,36,28,.24)");
+      // Outer dark pixel outline (Zelda / FireRed style)
+      out += R(sx,sy,sw,sh,"#2c2119");
+      // Carved warm wood frame + top/left bevel highlight + bottom/right shade
+      out += R(sx+4,sy+4,sw-8,sh-8,"#8b5a2b");
+      out += R(sx+4,sy+4,sw-8,5,"#c78d4e") + R(sx+4,sy+4,5,sh-8,"#b97d42");
+      out += R(sx+4,sy+sh-9,sw-8,5,"#5a391a") + R(sx+sw-9,sy+4,5,sh-8,"#5a391a");
+      // FireRed-style red header ribbon with tiny medical cross emblem
+      out += R(sx+12,sy+10,sw-24,22,"#2c2119");
+      out += R(sx+14,sy+12,sw-28,18,"#d93829");
+      out += R(sx+14,sy+12,sw-28,4,"#ff6b5a");
+      out += R(sx+26,sy+15,12,12,"#ffffff") + R(sx+30,sy+17,4,8,"#d93829") + R(sx+28,sy+19,8,4,"#d93829");
+      out += T(406,sy+26,"HOSPITAL",13,"#fffdf2");
+      // Cream parchment inner nameplate with double border
+      out += R(sx+12,sy+34,sw-24,34,"#2c2119");
+      out += R(sx+15,sy+37,sw-30,28,"#fff8e1");
+      out += R(sx+15,sy+37,sw-30,4,"#fffdf5") + R(sx+15,sy+61,sw-30,4,"#e6d2a2");
+      out += T(400,sy+58,label,21,"#2c2119");
+      // Brass/gold corner rivets
+      [[sx+7,sy+7],[sx+sw-13,sy+7],[sx+7,sy+sh-13],[sx+sw-13,sy+sh-13]].forEach(function(pt){
+        out += R(pt[0],pt[1],6,6,"#f5c542") + R(pt[0],pt[1],3,3,"#fff5b8");
+      });
+      return out;
+    }
     function crib(cx,cy,blanket){
-      return R(cx,cy,104,54,"#ffffff") + R(cx,cy,104,10,"#9ad1b8") +
-        R(cx+8,cy+16,88,30,blanket) + R(cx+14,cy+20,26,16,"#ffffff") +
-        R(cx,cy+54,8,14,"#6b7280") + R(cx+96,cy+54,8,14,"#6b7280") +
-        R(cx+24,cy,6,54,"#c7e8d5") + R(cx+50,cy,6,54,"#c7e8d5") + R(cx+76,cy,6,54,"#c7e8d5");
+      return R(cx+2,cy+64,104,8,"rgba(28,36,28,.16)") +
+        R(cx-3,cy-3,110,60,"#2c2119") +
+        R(cx,cy,104,54,"#f8faf8") + R(cx,cy,104,10,"#7fc4a5") + R(cx,cy,104,4,"#bce8d2") +
+        R(cx+8,cy+15,88,31,blanket) + R(cx+8,cy+15,88,5,"rgba(255,255,255,.45)") +
+        R(cx+13,cy+19,28,17,"#2c2119") + R(cx+15,cy+21,24,13,"#ffffff") +
+        R(cx+24,cy,6,54,"#b8e0cb") + R(cx+50,cy,6,54,"#b8e0cb") + R(cx+76,cy,6,54,"#b8e0cb") +
+        R(cx-1,cy+54,10,16,"#2c2119") + R(cx+1,cy+56,6,12,"#6b7280") +
+        R(cx+95,cy+54,10,16,"#2c2119") + R(cx+97,cy+56,6,12,"#6b7280");
     }
     function plant(px2,py2){
-      return R(px2,py2+26,30,24,"#c2410c") + R(px2+4,py2,22,28,"#2e7d32") + R(px2-4,py2+10,12,16,"#43a047") + R(px2+22,py2+10,12,16,"#43a047");
+      return R(px2+2,py2+46,32,6,"rgba(28,36,28,.18)") +
+        R(px2-2,py2+24,34,26,"#2c2119") + R(px2,py2+26,30,22,"#c2410c") +
+        R(px2-4,py2+22,38,8,"#2c2119") + R(px2-2,py2+24,34,4,"#ea580c") +
+        R(px2-6,py2+6,42,20,"#1c3d24") + R(px2-3,py2+8,36,15,"#2e7d32") +
+        R(px2+2,py2-4,26,18,"#1c3d24") + R(px2+5,py2-1,20,13,"#43a047") +
+        R(px2+6,py2,9,6,"#81c784");
+    }
+    function gbaDoor(dx,dy){
+      return R(dx-3,dy-3,94,146,"#2c2119") + R(dx,dy,88,140,"#4a7fb5") +
+        R(dx,dy,88,6,"#8cc1f0") +
+        R(dx+10,dy+12,68,62,"#2c2119") + R(dx+13,dy+15,62,56,"#bfe8ff") +
+        R(dx+13,dy+15,62,8,"#e8f7ff") + R(dx+42,dy+15,4,56,"#4a7fb5") +
+        R(dx+66,dy+82,12,12,"#2c2119") + R(dx+68,dy+84,8,8,"#f5c542") +
+        R(dx,dy+132,88,8,"#2d4e70");
+    }
+    function gbaTerm(tx,ty){
+      return R(tx-3,ty-3,60,50,"#2c2119") + R(tx,ty,54,44,"#374151") +
+        R(tx+5,ty+5,44,30,"#2c2119") + R(tx+7,ty+7,40,26,"#052e12") +
+        R(tx+12,ty+13,30,4,"#33ff66") + R(tx+12,ty+21,20,4,"#33ff66") +
+        R(tx+17,ty+44,20,22,"#2c2119") + R(tx+20,ty+44,14,20,"#4b5563") +
+        R(tx+2,ty+64,50,10,"#2c2119") + R(tx+4,ty+66,46,6,"#374151");
     }
     if(kind === "hospital"){
-      s += R(286,60,228,40,"#173620") + T(400,87,"BABY SECTION",24,"#ffffff");
+      s += gbaSign("BABY SECTION");
       s += crib(44,116,"#fde68a") + crib(176,116,"#bfe8d8");
-      s += R(548,34,88,140,"#5b7fa6") + R(560,48,64,58,"#bfe8ff") + R(560,48,64,8,"#ffffff") +
-           R(616,116,10,10,"#f5b921") + R(548,166,88,8,"#3d5a7a");
-      s += R(652,104,54,44,"#1f2937") + R(658,110,42,28,"#052e12") + R(663,116,32,4,"#33ff66") +
-           R(663,124,22,4,"#33ff66") + R(670,148,18,22,"#374151") + R(656,170,46,8,"#1f2937");
-      s += R(338,318,124,42,"#9ad1b8") + T(400,346,"ENTRANCE",17,"#173620");
-      s += R(356,150,88,210,"#f3d9a4") + R(356,150,88,8,"#d9b878");
-      s += plant(706,196) + plant(36,262) + R(120,286,96,26,"#7fb69a") + R(120,262,96,26,"#9ad1b8");
+      s += gbaDoor(548,34);
+      s += gbaTerm(652,104);
+      s += R(335,315,130,46,"#2c2119") + R(338,318,124,40,"#9ad1b8") + T(400,346,"ENTRANCE",17,"#173620");
+      s += R(352,146,96,214,"#5a391a") + R(356,150,88,210,"#f3d9a4") + R(356,150,88,8,"#c99746");
+      s += plant(706,196) + plant(36,262) +
+           R(117,259,102,56,"#2c2119") + R(120,262,96,26,"#9ad1b8") + R(120,288,96,24,"#7fb69a");
     } else {
-      s += R(300,60,200,40,"#173620") + T(400,87,"NURSERY",24,"#ffffff");
-      s += R(36,34,88,140,"#5b7fa6") + R(48,48,64,58,"#bfe8ff") + R(48,48,64,8,"#ffffff") + R(104,116,10,10,"#f5b921");
-      s += R(140,104,48,40,"#1f2937") + R(146,110,36,24,"#052e12") + R(151,116,26,4,"#33ff66") + R(156,144,16,20,"#374151");
+      s += gbaSign("NURSERY");
+      s += gbaDoor(36,34);
+      s += gbaTerm(140,104);
       s += crib(584,108,"#fef3c7") + crib(584,206,"#bfe8d8") + crib(420,108,"#fde68a");
-      s += R(596,96,80,10,"#f5b921");
-      s += R(150,236,430,54,"#f3d9a4") + R(150,236,430,8,"#d9b878");
-      s += plant(716,286) + plant(36,262) + R(250,150,70,24,"#fbcfe8") + R(250,174,70,10,"#f9a8d4");
+      s += R(593,93,86,14,"#2c2119") + R(596,96,80,8,"#f5c542");
+      // Woven FireRed/Zelda-style runner rug with border trim
+      s += R(146,232,438,62,"#5a391a") + R(150,236,430,54,"#f3d9a4") +
+           R(150,236,430,7,"#c99746") + R(150,283,430,7,"#c99746") +
+           R(150,236,8,54,"#c99746") + R(572,236,8,54,"#c99746");
+      s += plant(716,286) + plant(36,262) +
+           R(247,147,76,40,"#2c2119") + R(250,150,70,24,"#fbcfe8") + R(250,174,70,10,"#f472b6");
     }
     return s + "</svg>";
   }
@@ -2146,7 +2548,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ================= reveal ================= */
   function reveal(){
     hasRevealed = true;
-    stopBattleMusic();
+    if(typeof startRouteMusic === "function") startRouteMusic();
     var isBoy = secret === "boy";
     document.body.classList.add(isBoy ? "revealed-boy" : "revealed-girl");
     if(timerId){ clearInterval(timerId); timerId = null; }
@@ -2206,11 +2608,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ================= Professor Bea intro ================= */
   var PROF_LINES = [
-    "Hello there! Welcome, everyone. My name is Professor Bea.",
-    "Before you begin, remember this: a family is strongest when it stays together — every hand, every heart, side by side.",
-    "Working as a family is the key. Listen to each other, help each other, and make sure nobody gets left behind.",
-    "When things get hard, lean on one another. A problem that feels too big for one person is never too big for a family standing together.",
-    "So hold on to each other, cheer each other on, and look after the littlest ones most of all. Head to the hospital together to bring your little one home — I will meet you at the baby section!"
+    "Greetings, everyone! My name is Professor Bea — keeper of clues, counter of stars, and guide to the newest chapter of your story.",
+    "Beyond the edge of everything you already know waits a tiny wonder who has not yet learned your names — and the path that reaches them is not paved by knowing all the answers.",
+    "It is paved by a family that listens, leans close, and leaves no one behind. What feels too big for one pair of hands becomes light when every heart pulls together.",
+    "Guard each other, cheer each other on, and shelter the littlest one most of all. Now go — together — to the hospital. Your miracle is waiting, and I will meet you at the baby section!"
   ];
   var profIdx = 0, profTimer = null, profTyping = false, profFull = "";
   function profShowLine(){
@@ -2240,9 +2641,95 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }, 38);
   }
+  function profPortraitSVG(){
+    // Elegant, feminine 34x44 GBA FireRed-style Professor Bea in green & purple
+    var W = 34, H = 44, g = [];
+    for(var y=0;y<H;y++){ g[y] = []; for(var x=0;x<W;x++) g[y][x] = "."; }
+    function P(x,y,ch){ if(x>=0 && x<W && y>=0 && y<H) g[y][x] = ch; }
+    function R(x,y,w,h,ch){ for(var j=y;j<y+h;j++) for(var i=x;i<x+w;i++) P(i,j,ch); }
+
+    var pal = {
+      "O":"#201a16",
+      "H":"#2f1c14", "h":"#5d3927", // rich dark auburn-brown hair + glossy highlight
+      "S":"#a96f3f", "s":"#c98d59", "d":"#87522b", // warm skin tones
+      "e":"#160b03", "W":"#ffffff", // eyes & shine
+      "M":"#a3434a", "R":"#e89aa4", // soft rose lips & delicate blush
+      "C":"#faf9fd", "c":"#ddd6f3", "k":"#a796d4", // tailored white lab coat + soft lilac shade
+      "E":"#16a34a", "l":"#4ade80", "z":"#15803d", // emerald green blouse (favorite color!)
+      "U":"#7c3aed", "u":"#a78bfa", "D":"#4c1d95", // royal purple / lavender accents & ribbon
+      "G":"#ede9fe", "g":"#c4b5fd"  // iridescent lilac-pearl bee wings
+    };
+
+    // Delicate iridescent bee wings behind shoulders (no antennae)
+    R(4,16,5,4,"G"); R(3,17,4,3,"g"); P(5,16,"W"); P(6,17,"W"); P(4,19,"W");
+    R(25,16,5,4,"G"); R(27,17,4,3,"g"); P(27,16,"W"); P(26,17,"W"); P(28,19,"W");
+
+    // Long, flowing sculpted hair cascading softly past shoulders
+    R(11,3,12,4,"H"); R(10,5,14,10,"H");
+    R(9,11,4,10,"H"); R(21,11,4,10,"H");
+    R(10,20,2,2,"H"); R(22,20,2,2,"H");
+    R(12,4,5,1,"h"); R(17,5,3,1,"h");
+    R(10,13,1,5,"h"); R(23,13,1,5,"h");
+
+    // Face — slightly softer & refined jawline
+    R(12,6,10,8,"S"); R(13,5,8,1,"S"); R(13,14,8,1,"S"); R(14,15,6,1,"d");
+    R(12,6,2,5,"s"); R(20,6,2,5,"s");
+    // Soft side-swept bangs
+    R(11,4,12,3,"H"); R(11,6,2,3,"H"); R(21,6,2,3,"H");
+    P(13,7,"H"); R(13,6,2,1,"h"); R(18,6,2,1,"h");
+    // Tiny hair ribbon clip in emerald green
+    R(21,5,2,2,"l"); P(22,5,"E");
+    // Expressive eyes with delicate lashes & bright glint
+    R(14,9,2,3,"e"); P(14,9,"W"); P(13,9,"H"); // subtle left lash
+    R(18,9,2,3,"e"); P(18,9,"W"); P(20,9,"H"); // subtle right lash
+    // Soft arched brows
+    R(14,8,2,1,"h"); R(18,8,2,1,"h");
+    // Rosy cheeks + gentle smile
+    P(13,12,"R"); P(20,12,"R");
+    R(15,13,4,1,"M"); P(16,13,"M");
+    // Graceful neck + tiny purple pendant
+    R(15,16,4,2,"d"); P(16,17,"U"); P(17,17,"u");
+
+    // Elegant A-line emerald green midi skirt (with deep shade & highlight pleats)
+    R(12,28,10,9,"E");
+    R(11,31,12,6,"E");
+    R(13,28,2,9,"l"); // soft highlight pleat
+    R(18,29,1,8,"z"); R(12,36,10,1,"z"); // gentle drape shadow & hem
+
+    // Slender ankles & elegant deep purple flats
+    R(13,37,2,3,"S"); R(19,37,2,3,"S");
+    R(11,39,5,2,"D"); R(12,39,2,1,"u"); // left flat
+    R(18,39,5,2,"D"); R(19,39,2,1,"u"); // right flat
+
+    // Fitted emerald green striped blouse (subtle nod to "Bea" in her favorite colors!)
+    R(14,18,6,10,"E");
+    R(14,20,6,1,"D"); R(14,23,6,1,"D"); R(14,26,6,1,"z");
+    P(16,19,"l"); P(17,19,"l"); P(16,22,"l"); P(17,22,"l");
+    // Royal purple satin ribbon belt with tiny lavender bow center
+    R(13,27,8,2,"U"); R(16,27,2,2,"u");
+
+    // Tailored white lab coat — fitted at the waist, softly flared below, lilac-tinted shading
+    R(10,18,4,10,"C"); R(9,28,4,8,"C"); R(10,20,1,15,"c"); R(13,18,1,10,"c"); R(9,35,4,1,"k");
+    R(20,18,4,10,"C"); R(21,28,4,8,"C"); R(23,20,1,15,"c"); R(20,18,1,10,"c"); R(21,35,4,1,"k");
+    // Purple lapel trim & pocket accent
+    P(13,20,"u"); P(20,20,"u"); R(10,30,2,1,"u"); R(22,30,2,1,"u");
+    // Soft raised collar
+    R(13,16,2,3,"C"); R(19,16,2,3,"C"); P(14,17,"c"); P(19,17,"c");
+
+    // Graceful welcoming right arm extended outward (viewer's left)
+    R(7,20,4,4,"C"); R(5,22,4,4,"C"); R(6,25,3,1,"c"); P(5,25,"u"); // purple cuff trim
+    R(2,23,4,3,"S"); R(1,24,2,1,"s"); P(3,22,"s"); // open welcoming hand
+
+    // Left arm gently curved at waist (viewer's right)
+    R(24,20,3,5,"C"); R(25,24,3,3,"C"); R(25,26,2,1,"u"); // purple cuff trim
+    R(23,26,3,2,"S"); P(24,26,"s");
+
+    var rows = g.map(function(r){ return r.join(""); });
+    return spriteSVG(rows, pal, "prof-portrait-svg");
+  }
   function resetProfessor(){
     profIdx = 0;
-    $("profSprite").innerHTML = overworldSprite(profDef(), "down");
+    $("profSprite").innerHTML = profPortraitSVG();
     profShowLine();
   }
   $("profNextBtn").addEventListener("click", function(){
@@ -2258,26 +2745,224 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     keyClick(); startHospitalCutscene();
   });
 
-  /* ================= battle song (original chiptune loop) ================= */
+  /* ================= music: nursery healing theme & encounter battle theme ================= */
   var musicTimer = null, musicStep = 0;
-  var MUSIC_LEAD = [440,0,523,659,880,0,784,659,587,0,659,740,880,0,784,0,
-                    440,0,523,659,1047,0,880,784,659,587,523,587,440,0,0,0];
-  var MUSIC_BASS = [110,0,110,0,131,0,110,0,98,0,98,0,123,0,98,0,
-                    110,0,110,0,131,0,165,0,147,0,131,0,110,0,82,0];
-  function startBattleMusic(){
-    if(musicTimer) return;
+
+  // Warm, cozy healing-center lullaby loop (original, F major music-box vibe)
+  var NURSERY_LEAD = [
+    698,0,698,0, 784,0,698,0,  880,0,784,0, 698,0,523,0,
+    587,0,659,0, 698,0,587,0,  523,0,0,0,   523,0,0,0,
+    698,0,880,0, 1047,0,880,0, 784,0,698,0, 659,0,587,0,
+    523,0,587,0, 659,0,523,0,  698,0,0,0,   0,0,0,0
+  ];
+  var NURSERY_HARM = [
+    349,0,0,0,   440,0,0,0,    523,0,0,0,   440,0,0,0,
+    349,0,0,0,   294,0,0,0,    262,0,0,0,   330,0,0,0,
+    349,0,0,0,   440,0,0,0,    392,0,0,0,   349,0,0,0,
+    262,0,0,0,   330,0,0,0,    349,0,0,0,   0,0,0,0
+  ];
+  function nurseryHealChime(){
+    // Gentle 5-note sparkle chime inspired by healing your team
+    [523, 523, 523, 440, 659].forEach(function(f, i){
+      var d = [0, 0.16, 0.32, 0.50, 0.66][i];
+      localNote(f, i === 4 ? 0.38 : 0.14, "triangle", 0.055, d);
+      localNote(f * 2, i === 4 ? 0.34 : 0.10, "sine", 0.018, d);
+    });
+  }
+  function clearMusicTimer(){
+    if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+  }
+  function startNurseryMusic(){
+    if(activeMusicMode === "nursery" && musicTimer) return;
+    clearMusicTimer();
+    activeMusicMode = "nursery";
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"nursery"});
+    if(!soundOn) return;
     musicStep = 0;
     musicTimer = setInterval(function(){
-      var lead = MUSIC_LEAD[musicStep % MUSIC_LEAD.length];
-      var bass = MUSIC_BASS[musicStep % MUSIC_BASS.length];
-      if(lead) beep(lead, .17, "square", .026);
-      if(bass) beep(bass, .19, "triangle", .05);
-      if(musicStep % 2 === 0) beep(6000, .03, "square", .006);
+      if(!soundOn) return;
+      var i = musicStep % NURSERY_LEAD.length;
+      var lead = NURSERY_LEAD[i];
+      var harm = NURSERY_HARM[i];
+      if(lead){
+        localNote(lead, .28, "triangle", .036);
+        localNote(lead * 2, .16, "sine", .01);
+      }
+      if(harm) localNote(harm, .46, "sine", .028);
       musicStep++;
-    }, 205);
+    }, 240);
+  }
+
+  // Warm, curious, welcoming professor intro march (original, G major classic handheld vibe)
+  var PROF_LEAD = [
+    392,0,494,0, 587,0,659,587, 494,0,392,0, 440,0,0,0,
+    494,0,587,0, 659,0,784,659, 587,0,494,0, 587,0,0,0,
+    784,0,659,0, 587,0,494,0,   523,0,587,523, 494,0,440,0,
+    392,0,494,0, 587,0,784,0,   659,0,587,440, 392,0,0,0
+  ];
+  var PROF_BASS = [
+    196,0,147,0, 196,0,147,0, 196,0,147,0, 147,0,220,0,
+    196,0,147,0, 196,0,147,0, 196,0,147,0, 147,0,196,0,
+    262,0,196,0, 196,0,147,0, 262,0,196,0, 147,0,220,0,
+    196,0,147,0, 196,0,147,0, 262,0,147,0, 196,0,0,0
+  ];
+  function startProfessorMusic(){
+    if(activeMusicMode === "professor" && musicTimer) return;
+    clearMusicTimer();
+    activeMusicMode = "professor";
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"professor"});
+    if(!soundOn) return;
+    musicStep = 0;
+    musicTimer = setInterval(function(){
+      if(!soundOn) return;
+      var i = musicStep % PROF_LEAD.length;
+      var lead = PROF_LEAD[i];
+      var bass = PROF_BASS[i];
+      if(lead){
+        localNote(lead, .18, "square", .024);
+        localNote(lead / 2, .16, "triangle", .012);
+      }
+      if(bass) localNote(bass, .20, "triangle", .042);
+      musicStep++;
+    }, 185);
+  }
+
+  // Intense wild/legendary cave encounter intro + driving minor-key battle loop (original, E minor)
+  var BATTLE_LEAD = [
+    330,0,392,330, 494,0,466,440, 392,0,330,294, 330,0,0,0,
+    330,0,392,494, 659,0,587,523, 494,0,440,392, 466,0,494,0,
+    659,0,587,494, 523,0,494,440, 392,0,330,294, 330,0,247,0,
+    294,0,330,392, 494,0,466,440, 494,0,659,0,   0,0,0,0
+  ];
+  var BATTLE_BASS = [
+    82,82,165,82, 82,82,156,82, 73,73,147,73, 82,82,165,82,
+    82,82,165,82, 98,98,196,98, 92,92,185,92, 98,98,196,98,
+    110,110,220,110, 98,98,196,98, 82,82,165,82, 73,73,147,73,
+    82,82,165,82, 92,92,185,92, 98,98,123,147, 165,0,0,0
+  ];
+  function playEncounterIntro(){
+    // Urgent flashing encounter pulse (rising chromatic tension + low slam)
+    var intro = [247,262,277,294,311,330,370,415,494,659];
+    intro.forEach(function(f, idx){
+      localNote(f, 0.08, "sawtooth", 0.032, idx * 0.055);
+      localNote(f / 2, 0.09, "square", 0.022, idx * 0.055);
+    });
+    localNote(165, 0.32, "square", 0.048, 0.56);
+    localNote(330, 0.32, "sawtooth", 0.035, 0.56);
+  }
+  function startBattleMusic(){
+    if(activeMusicMode === "battle" && musicTimer) return;
+    clearMusicTimer();
+    activeMusicMode = "battle";
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"battle"});
+    if(!soundOn) return;
+    playEncounterIntro();
+    musicStep = 0;
+    musicTimer = setInterval(function(){
+      if(!soundOn) return;
+      var i = musicStep % BATTLE_LEAD.length;
+      var lead = BATTLE_LEAD[i];
+      var bass = BATTLE_BASS[i];
+      if(lead) localNote(lead, .13, "square", .024);
+      if(bass) localNote(bass, .12, "triangle", .048);
+      if(i % 2 === 0) localNote(5200, .022, "square", .005);
+      if(i % 4 === 0) localNote(95, .06, "sawtooth", .022);
+      musicStep++;
+    }, 145);
+  }
+  // Suspenseful handheld-style evolution loop (alternating twinkling arpeggio, original)
+  var evoColorTimer = null, evoColorToggle = false;
+  function startEvoColors(intervalMs){
+    if(evoColorTimer){ clearInterval(evoColorTimer); evoColorTimer = null; }
+    var apply = function(){
+      evoColorToggle = !evoColorToggle;
+      var egg = $("eggWrap"), scene = $("cutScene");
+      if(egg){
+        egg.classList.toggle("evo-blue", evoColorToggle);
+        egg.classList.toggle("evo-pink", !evoColorToggle);
+      }
+      if(scene){
+        scene.classList.toggle("evo-blue", evoColorToggle);
+        scene.classList.toggle("evo-pink", !evoColorToggle);
+      }
+    };
+    apply();
+    evoColorTimer = setInterval(apply, intervalMs || 420);
+  }
+  function stopEvoColors(){
+    if(evoColorTimer){ clearInterval(evoColorTimer); evoColorTimer = null; }
+    var egg = $("eggWrap"), scene = $("cutScene");
+    if(egg) egg.classList.remove("evo-blue","evo-pink");
+    if(scene) scene.classList.remove("evo-blue","evo-pink");
+  }
+  var EVO_PATTERN = [392, 523, 392, 659, 440, 587, 440, 784];
+  function startEvolutionMusic(){
+    if(activeMusicMode === "evolution" && musicTimer) return;
+    clearMusicTimer();
+    activeMusicMode = "evolution";
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"evolution"});
+    if(!soundOn) return;
+    musicStep = 0;
+    musicTimer = setInterval(function(){
+      if(!soundOn) return;
+      var f = EVO_PATTERN[musicStep % EVO_PATTERN.length];
+      var lift = Math.min(200, Math.floor(musicStep / 8) * 28);
+      localNote(f + lift, .11, "triangle", .048);
+      localNote((f + lift) / 2, .12, "square", .02);
+      musicStep++;
+    }, 155);
+  }
+  function playEvolutionFanfare(){
+    clearMusicTimer();
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"evo-fanfare"});
+    var notes = [
+      {f:523,d:.11,t:0}, {f:523,d:.11,t:.12}, {f:523,d:.11,t:.24},
+      {f:659,d:.18,t:.38}, {f:784,d:.18,t:.58}, {f:1047,d:.52,t:.80}
+    ];
+    notes.forEach(function(n){
+      localNote(n.f, n.d, "triangle", .068, n.t);
+      localNote(n.f * 1.5, n.d * 0.9, "sine", .022, n.t);
+    });
+  }
+  // Sunny, upbeat "road ahead" walking-home adventure march (original, B-flat major vibe)
+  var ROUTE_LEAD = [
+    466,0,587,0, 784,0,698,587, 622,0,587,0, 523,0,0,0,
+    587,0,698,0, 932,0,784,698, 622,0,698,784, 698,0,0,0,
+    784,0,932,0, 1047,0,932,784, 698,0,622,587, 523,0,587,0,
+    622,0,698,0, 784,0,622,523, 466,0,587,0, 466,0,0,0
+  ];
+  var ROUTE_BASS = [
+    233,0,175,0, 233,0,175,0, 196,0,147,0, 175,0,262,0,
+    233,0,175,0, 233,0,175,0, 196,0,156,0, 175,0,233,0,
+    196,0,147,0, 262,0,196,0, 233,0,175,0, 175,0,233,0,
+    156,0,196,0, 175,0,233,0, 233,0,175,0, 233,0,0,0
+  ];
+  function startRouteMusic(){
+    if(activeMusicMode === "route" && musicTimer) return;
+    clearMusicTimer();
+    stopEvoColors();
+    activeMusicMode = "route";
+    if(typeof remoteBroadcast === "function" && remoteMode === "host") remoteBroadcast({type:"music", mode:"route"});
+    if(!soundOn) return;
+    musicStep = 0;
+    musicTimer = setInterval(function(){
+      if(!soundOn) return;
+      var i = musicStep % ROUTE_LEAD.length;
+      var lead = ROUTE_LEAD[i];
+      var bass = ROUTE_BASS[i];
+      if(lead){
+        localNote(lead, .16, "square", .024);
+        localNote(lead / 2, .14, "triangle", .012);
+      }
+      if(bass) localNote(bass, .18, "triangle", .044);
+      if(i % 4 === 0) localNote(4800, .02, "square", .004);
+      musicStep++;
+    }, 170);
   }
   function stopBattleMusic(){
-    if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+    clearMusicTimer();
+    stopEvoColors();
+    activeMusicMode = "none";
   }
 
   /* ================= pixel cutscenes (player-paced, SLOW) ================= */
@@ -2306,9 +2991,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("xpFill").style.width = "0%";
     void $("xpFill").offsetWidth;
     $("xpFill").style.transition = "";
+    stopEvoColors();
     var egg = $("eggWrap");
     egg.hidden = true;
-    egg.classList.remove("wiggle","crack-shake","shining");
+    egg.classList.remove("wiggle","crack-shake","shining","evo-blue","evo-pink");
+    $("cutScene").classList.remove("evo-blue","evo-pink");
     $("eggSvg").style.display = "";
     $("eggBaby").hidden = true;
     $("eggBaby").innerHTML = "";
@@ -2457,7 +3144,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   function startHospitalCutscene(){
-    stopParade(); stopBattleMusic();
+    stopParade();
+    if(typeof startNurseryMusic === "function") startNurseryMusic();
     hasRevealed = false;
     document.body.classList.remove("revealed-boy","revealed-girl");
     $("cutKicker").textContent = "at the hospital\u2026";
@@ -2574,8 +3262,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var profPos = scenePos(actors.prof, 0.69, 0.38);
     placeActor(actors.prof, profPos.x, profPos.y, "down");
     rivals.forEach(function(el, i){
-      var pos = scenePos(el, 0.90 + i * 0.08, 1.22);
-      placeActor(el, pos.x, pos.y, "down");
+      var pos = scenePos(el, 1.18 + i * 0.10, 0.50);
+      placeActor(el, pos.x, pos.y, "left");
     });
     var doorFrac = [[0.16,0.40],[0.11,0.29],[0.21,0.29],[0.08,0.17],[0.17,0.17],[0.26,0.17]];
     family.forEach(function(el, i){
@@ -2702,7 +3390,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     beep(900 + n * 160, .1, "triangle", .04, .22);
   }
   function startPostCutscene(){
-    stopBattleMusic();
+    if(typeof startNurseryMusic === "function") startNurseryMusic();
     hasRevealed = false;
     document.body.classList.remove("revealed-boy","revealed-girl");
     $("cutKicker").textContent = "after the battle\u2026";
@@ -2745,10 +3433,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        text:"And away they go, back across the nursery \u2014 Team Daycare ran away!",
        run:function(){
          clearJump(rivals);
-         var r1 = scenePos(actors.rival1, 0.94, 0.92);
-         var r2 = scenePos(actors.rival2, 1.02, 0.92);
-         walkActor(actors.rival1, r1.x, r1.y, 4600, 0, "up");
-         walkActor(actors.rival2, r2.x, r2.y, 4600, 600, "up");
+         var r1 = scenePos(actors.rival1, 1.22, 0.50);
+         var r2 = scenePos(actors.rival2, 1.32, 0.50);
+         walkActor(actors.rival1, r1.x, r1.y, 4200, 0, "right");
+         walkActor(actors.rival2, r2.x, r2.y, 4200, 500, "right");
+         cutLater(reduced ? 100 : 4800, function(){
+           actors.rival1.style.display = "none";
+           actors.rival2.style.display = "none";
+         });
          beep(784,.12,"square",.04); beep(659,.12,"square",.04,.3); beep(523,.16,"square",.04,.6);
        }},
       {who:"NARRATOR", wait:3600,
@@ -2808,7 +3500,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          burst(70, $("cutScene"));
        }},
       {who:"NARRATOR", wait:3200, btn:"Look closer \u25bc",
-       text:"And then\u2026 the little bundle in Mom and Dad\u2019s arms begins to shine, all wrapped up snug like in the hospital\u2026",
+       text:"What?! The little bundle in Mom and Dad\u2019s arms is starting to glow\u2026!",
        run:function(){
          clearJump(family);
          family.concat([actors.baby]).forEach(function(el){ el.classList.remove("level-glow"); });
@@ -2819,40 +3511,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          var egg = $("eggWrap");
          egg.hidden = false;
          egg.classList.add("wiggle");
-         [1047,1319,1568].forEach(function(n,i){ beep(n,.3,"triangle",.045,i*.5); });
+         startEvolutionMusic();
+         startEvoColors(520);
        }},
       {who:"NARRATOR", wait:2200, btn:"Tap gently \u25bc",
-       text:"Wrapped in a soft hospital blanket, shaped almost like an egg\u2026 and it is starting to wiggle. Everyone, hold your breath.",
+       text:"Blue\u2026 pink\u2026 blue\u2026 pink\u2026 the light keeps flashing as it starts to wiggle. Everyone, hold your breath!",
        run:function(){
          var egg = $("eggWrap");
          egg.classList.remove("wiggle"); void egg.offsetWidth; egg.classList.add("wiggle");
+         startEvoColors(440);
        }},
       {who:"NARRATOR", wait:2200, btn:"Tap gently \u25bc",
        text:"Crack\u2026 a tiny crack appears in the blanket egg.",
-       run:function(){ crackEgg(1); }},
+       run:function(){ crackEgg(1); startEvoColors(360); }},
       {who:"NARRATOR", wait:2400, btn:"Tap gently \u25bc",
-       text:"Crack\u2026 crack\u2026 the cracks are spreading, and a little light is peeking through.",
-       run:function(){ crackEgg(2); }},
+       text:"Crack\u2026 crack\u2026 the cracks are spreading, flashing blue and pink!",
+       run:function(){ crackEgg(2); startEvoColors(280); }},
       {who:"NARRATOR", wait:2600, btn:"One more tap \u25bc",
-       text:"Crack\u2026 crack\u2026 crack\u2026 it is wiggling harder now. Almost there\u2026",
-       run:function(){ crackEgg(3); }},
+       text:"Crack\u2026 crack\u2026 crack\u2026 it is glowing faster and faster now. Almost there\u2026",
+       run:function(){ crackEgg(3); startEvoColors(200); }},
       {who:"NARRATOR", wait:3000, btn:"Hold your breath \u25bc",
-       text:"One last crack\u2026 and then everything goes quiet and bright\u2026",
-       run:function(){ crackEgg(4); }},
-      {who:"NARRATOR", wait:4400, btn:"Open your eyes \u25bc",
-       text:"A warm shine pours out, brighter and brighter, until the whole room is glowing\u2026",
+       text:"One last crack\u2026 and the blue and pink flash into one blinding light\u2026!",
+       run:function(){ crackEgg(4); startEvoColors(135); }},
+      {who:"NARRATOR", wait:3400, btn:"Open your eyes \u25bc",
+       text:"A brilliant shine fills the room — here comes the newest member of the family\u2026!",
        run:function(){
+         stopEvoColors();
          var egg = $("eggWrap");
          egg.classList.add("shining");
          $("cutFlash").classList.add("on");
-         [523,659,784,1047,1319,1568,2093].forEach(function(n,i){
-           beep(n,.4,"triangle",.05,i*.42);
-         });
-         cutLater(reduced ? 200 : 2600, function(){ $("cutFlash").classList.remove("on"); });
+         cutLater(reduced ? 200 : 2200, function(){ $("cutFlash").classList.remove("on"); });
        }},
       {who:"THE WHOLE FAMILY", wait:1800, btn:"Time to go home \u2192",
        text:"It\u2019s a " + (isBoy ? "BOY" : "GIRL") + "!",
        run:function(){
+         stopEvoColors();
+         playEvolutionFanfare();
          hasRevealed = true;
          document.body.classList.add(isBoy ? "revealed-boy" : "revealed-girl");
          $("eggSvg").style.display = "none";
@@ -2862,8 +3556,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          holder.innerHTML = overworldSprite(babyDef, "down");
          holder.hidden = false;
          $("eggWrap").classList.remove("shining");
-         burst(110, $("cutScene")); rain(110);
-         kidsYell();
+         burst(120, $("cutScene")); rain(120);
+         babyGiggle();
+         cutLater(2600, function(){ if(typeof startNurseryMusic === "function") startNurseryMusic(); });
        }}
     ];
     runCutSteps("post", steps, finishPostCutscene);
@@ -3155,10 +3850,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     battleMenu([{label:"…", wide:true, disabled:true, fn:function(){}}]);
     battleSay("NO-SLEEP fainted! <b>Team Daycare is defeated — TEAM FAMILY wins, together!</b> Take your time, celebrate, then continue when everyone is ready.");
     [523,659,784,1047,1319].forEach(function(n,i){ beep(n,.22,"triangle",.07,i*.15); });
+    if(typeof nurseryHealChime === "function") setTimeout(nurseryHealChime, 850);
+    if(typeof startNurseryMusic === "function") setTimeout(startNurseryMusic, 1800);
     burst(70, $("battleScene"));
-    battleMenu([{label:"Continue →", wide:true, fn:function(){
+    battleMenu([{label:"Continue to the reveal →", wide:true, fn:function(){
       keyClick();
-      startPostCutscene();
+      if(remoteMode === "host" && onlineRemoteGuests().length > 0 && typeof openStoryBarrier === "function"){
+        openStoryBarrier(
+          "pre-reveal",
+          "ALMOST TIME FOR THE BIG REVEAL!",
+          [
+            {who:"TEAM FAMILY", text:"You beat Team Daycare! Now it's time to bring the baby home and open the blanket."},
+            {who:"PROFESSOR BEA", text:"Tap Ready when you're all watching together — we'll start the reveal cutscene as soon as everyone is here!"}
+          ],
+          "Ready for the reveal! \u2713",
+          function(){ startPostCutscene(); }
+        );
+        battleSay("Waiting for everyone to tap <b>Ready for the reveal</b>! (Host can also click <b>Start main event together</b> above.)");
+      } else {
+        startPostCutscene();
+      }
     }}]);
   }
   function startBattle(){
@@ -3178,20 +3889,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     rival.innerHTML = daycareDefs().map(function(d){
       return overworldSprite(d, "down");
     }).join("");
-    var famSprites = familyDefs(!hasRevealed).slice(0,3);
+    var famSprites = familyDefs(!hasRevealed).slice(0,2);
     player.innerHTML = famSprites.map(function(d){
       return overworldSprite(d, "up");
     }).join("");
     hpRender();
     show("battle");
     startBattleMusic();
-    battleSay("<b>Nan &amp; Manny of Team Daycare</b> want to battle! “This baby belongs to Team Daycare — unless your family can stop us!”");
-    battleMenu([{label:"Go! TEAM FAMILY!", wide:true, fn:function(){
+    battleSay("<b>Nan &amp; Manny of Team Daycare</b> want to battle! “This baby belongs to Team Daycare — unless Fonz &amp; Cindy can stop us!”");
+    battleMenu([{label:"Go! Fonz & Cindy!", wide:true, fn:function(){
       keyClick();
       player.classList.remove("hidden-fighter");
       player.classList.add("bob");
       $("playerHpBox").hidden = false;
-      battleSay("You sent out <b>TEAM FAMILY</b>!");
+      battleSay("<b>Fonz &amp; Cindy</b> step up to face Team Daycare!");
       battleMenu([{label:"…", wide:true, disabled:true, fn:function(){}}]);
       setTimeout(function(){
         rival.classList.remove("pair");
@@ -3208,6 +3919,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("challengerBtn").addEventListener("click", function(){
     stopParade();
     startBattle();
+  });
+  $("skipBattleBtn").addEventListener("click", function(){
+    keyClick();
+    stopBattleMusic();
+    if(remoteMode === "host" && onlineRemoteGuests().length > 0 && typeof openStoryBarrier === "function"){
+      openStoryBarrier(
+        "pre-reveal",
+        "ALMOST TIME FOR THE BIG REVEAL!",
+        [
+          {who:"TEAM FAMILY", text:"Skipped straight to the nursery! Time to bring the baby home and open the blanket."},
+          {who:"PROFESSOR BEA", text:"Tap Ready when you're all watching together — we'll start the egg-crack reveal as soon as everyone is here!"}
+        ],
+        "Ready for the reveal! \u2713",
+        function(){ startPostCutscene(); }
+      );
+      battleSay("Waiting for everyone to tap <b>Ready for the reveal</b>! (Host can also click <b>Start main event together</b> above.)");
+    } else {
+      startPostCutscene();
+    }
   });
 
   /* ================= own-pace story reading barrier ================= */
@@ -3244,6 +3974,296 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!silent && remoteMode === "host") remoteBroadcast({type:"story-end"});
     else if(remoteMode === "host") remoteBroadcast({type:"story-end"});
   }
+  /* ================= solo simultaneous hacking bar & guest terminal ================= */
+  var guestHack = null; // {answers, customNames, files, roundIdx, attempts, round, done, skipped, guesses, lockouts, roundLockouts}
+
+  function updateSoloBar(){
+    var bar = $("soloBar"), txt = $("soloBarText"), pills = $("soloPills");
+    if(!bar || remoteMode !== "host" || activeStage() !== "hack"){
+      if(bar) bar.hidden = true;
+      return;
+    }
+    var rg = onlineRemoteGuests();
+    bar.hidden = false;
+    var doneCount = rg.filter(function(g){ var p = soloProgress[g.remoteId]; return p && p.done; }).length;
+    if(!rg.length){
+      txt.textContent = hostHackDone
+        ? "Everyone on this screen is done — ready for the next cutscene!"
+        : "Playing on this screen — finish all 5 passwords or skip anytime.";
+      if(pills) pills.innerHTML = "";
+      return;
+    }
+    txt.textContent = "Nursery terminal (own device): " + doneCount + " / " + rg.length +
+      " remote player" + (rg.length === 1 ? "" : "s") + " finished" +
+      (hostHackDone ? " · Host done!" : " · Host on P" + (roundIdx + 1) + "/5");
+    if(pills){
+      pills.innerHTML = rg.map(function(g){
+        var p = soloProgress[g.remoteId] || {round:1, done:false, skipped:false};
+        var cls = p.done ? (p.skipped ? "solo-pill skip" : "solo-pill done") : "solo-pill";
+        var label = p.done ? (p.skipped ? "Skipped" : "Done ✓") : ("P" + p.round + "/5");
+        return '<span class="' + cls + '">' + esc(g.name) + ": " + label + "</span>";
+      }).join("");
+    }
+    remoteBroadcast({type:"hack-summary", done:doneCount, total:rg.length, hostDone:hostHackDone});
+  }
+  function handleHackProgress(conn, msg){
+    var g = guests.filter(function(x){ return x.remoteId === conn.peer; })[0];
+    if(!g) return;
+    if(!soloProgress[conn.peer]) soloProgress[conn.peer] = {round:1, done:false, skipped:false, guesses:0, lockouts:0};
+    soloProgress[conn.peer].round = Math.min(5, Math.max(1, parseInt(msg.round, 10) || 1));
+    updateSoloBar();
+  }
+  function handleHackDone(conn, msg){
+    var g = guests.filter(function(x){ return x.remoteId === conn.peer; })[0];
+    if(!g) return;
+    soloProgress[conn.peer] = {
+      round:5, done:true, skipped:!!msg.skipped,
+      guesses:parseInt(msg.guesses, 10) || 0,
+      lockouts:parseInt(msg.lockouts, 10) || 0
+    };
+    totalGuesses += soloProgress[conn.peer].guesses;
+    lockouts += soloProgress[conn.peer].lockouts;
+    updateSoloBar();
+    var rg = onlineRemoteGuests();
+    var doneCount = rg.filter(function(x){ var p = soloProgress[x.remoteId]; return p && p.done; }).length;
+    remoteToast(g.name + (msg.skipped ? " skipped to the nursery door!" : " cracked the terminal!") +
+      " (" + doneCount + "/" + rg.length + ")");
+    if(hostHackDone && rg.length > 0 && doneCount >= rg.length){
+      setTimeout(advanceAfterHack, 900);
+    }
+  }
+  function ghLog(html, cls){
+    var el = $("ghTermLog");
+    if(!el) return;
+    var line = document.createElement("div");
+    if(cls) line.className = cls;
+    line.innerHTML = html;
+    el.appendChild(line);
+    while(el.children.length > 40) el.removeChild(el.firstChild);
+    el.scrollTop = el.scrollHeight;
+  }
+  function ghSetPrompt(text){ var p = $("ghPromptText"); if(p) p.textContent = "> " + (text || ""); }
+  function ghRenderAttempts(){
+    if(!guestHack) return;
+    var blocks = "";
+    for(var i=0;i<4;i++) blocks += (i < guestHack.attempts ? "■" : "□") + (i < 3 ? " " : "");
+    $("ghAttemptBlocks").textContent = blocks;
+    $("ghAttemptsLine").classList.toggle("low", guestHack.attempts <= 1);
+  }
+  function ghDecoysFor(answer, bankKey, count){
+    var out = [];
+    var cname = (guestHack && guestHack.customNames) || [];
+    if(bankKey === "names" && cname.length){
+      shuffle(cname.filter(function(w){ return w !== answer; })).forEach(function(w){
+        if(out.length < count && out.indexOf(w) === -1) out.push(w);
+      });
+    }
+    shuffle(BANKS[bankKey].filter(function(w){
+      return w.length === answer.length && w !== answer && out.indexOf(w) === -1;
+    })).forEach(function(w){ if(out.length < count && out.indexOf(w) === -1) out.push(w); });
+    if(out.length < count){
+      var borrowed = [];
+      Object.keys(BANKS).forEach(function(k){
+        if(k === bankKey) return;
+        BANKS[k].forEach(function(w){
+          if(w.length === answer.length && w !== answer && out.indexOf(w) === -1) borrowed.push(w);
+        });
+      });
+      shuffle(borrowed);
+      out = out.concat(borrowed.slice(0, count - out.length));
+    }
+    var guard = 0;
+    while(out.length < count && guard++ < 200){
+      var m = mutate(answer);
+      if(m !== answer && out.indexOf(m) === -1) out.push(m);
+    }
+    return out;
+  }
+  function ghBuildLines(){
+    var r = guestHack.round;
+    var maxWordLen = r.candidates.reduce(function(m, c){ return Math.max(m, c.word.length); }, r.answer.length);
+    var lineLen = Math.max(12, maxWordLen + 4);
+    var lineCount = 22;
+    var order = shuffle(Array.apply(null, {length:lineCount}).map(function(_,i){ return i; }));
+    var wordLines = order.slice(0, r.candidates.length);
+    var bracketLines = order.slice(r.candidates.length, r.candidates.length + 3);
+    var placements = {};
+    r.candidates.forEach(function(cand, i){
+      var li = wordLines[i];
+      var start = Math.floor(Math.random() * (lineLen - cand.word.length + 1));
+      placements[li] = {start:start, len:cand.word.length, type:"word", cand:cand};
+    });
+    var pairs = [["[","]"],["(",")"],["{","}"],["<",">"]];
+    bracketLines.forEach(function(li){
+      var pair = pairs[Math.floor(Math.random()*pairs.length)];
+      var text = pair[0] + soup(1 + Math.floor(Math.random()*3)) + pair[1];
+      var start = Math.floor(Math.random() * (lineLen - text.length + 1));
+      placements[li] = {start:start, len:text.length, type:"bracket", text:text, used:false};
+    });
+    var base = 0xF000 + Math.floor(Math.random()*0x800);
+    var container = $("ghTermLines");
+    container.innerHTML = "";
+    for(var li2=0; li2<lineCount; li2++){
+      var row = document.createElement("div"); row.className = "tline";
+      var addr = document.createElement("span"); addr.className = "addr";
+      addr.textContent = "0x" + (base + li2*lineLen).toString(16).toUpperCase();
+      row.appendChild(addr);
+      var content = soup(lineLen), p = placements[li2];
+      if(!p){ row.appendChild(document.createTextNode(content)); }
+      else {
+        row.appendChild(document.createTextNode(content.slice(0, p.start)));
+        var btn = document.createElement("button"); btn.type = "button";
+        if(p.type === "word"){
+          btn.className = "tword"; btn.textContent = p.cand.word;
+          (function(cand, el){
+            el.addEventListener("click", function(){ ghGuessWord(cand, el); });
+            el.addEventListener("mouseenter", function(){ if(cand.state === "live") ghSetPrompt(cand.word); });
+            el.addEventListener("mouseleave", function(){ ghSetPrompt(""); });
+          })(p.cand, btn);
+          p.cand.el = btn;
+        } else {
+          btn.className = "tbracket"; btn.textContent = p.text;
+          (function(place, el){
+            el.addEventListener("click", function(){ ghUseBracket(place, el); });
+          })(p, btn);
+        }
+        row.appendChild(btn);
+        row.appendChild(document.createTextNode(content.slice(p.start + p.len)));
+      }
+      container.appendChild(row);
+    }
+  }
+  function ghStartRound(){
+    if(!guestHack || guestHack.done) return;
+    var f = guestHack.files[guestHack.roundIdx];
+    var answer = guestHack.answers[guestHack.roundIdx];
+    guestHack.attempts = 4;
+    guestHack.roundLockouts = 0;
+    var words = shuffle([answer].concat(ghDecoysFor(answer, f.bank, CANDIDATES - 1)));
+    guestHack.round = {
+      answer:answer, locked:false,
+      candidates:words.map(function(w){ return {word:w, state:"live"}; })
+    };
+    $("ghRound").textContent = "PASSWORD " + (guestHack.roundIdx + 1) + " / 5";
+    $("ghTitle").textContent = f.title;
+    $("ghReq").textContent = f.req;
+    $("ghOpName").textContent = myRemoteName || "YOU";
+    ghRenderAttempts();
+    ghBuildLines();
+    ghSetPrompt("");
+    ghLog("&gt; Password " + (guestHack.roundIdx + 1) + " of 5 — tap a word or bracket trick, or skip anytime!");
+    if(remoteGuestConn && remoteGuestConn.open){
+      try{ remoteGuestConn.send({type:"hack-progress", round:guestHack.roundIdx + 1}); }catch(e){}
+    }
+  }
+  function ghGuessWord(cand, el){
+    if(!guestHack || guestHack.done || !guestHack.round || guestHack.round.locked || cand.state !== "live") return;
+    keyClick();
+    guestHack.guesses++;
+    ghLog("&gt; " + cand.word);
+    ghSetPrompt(cand.word);
+    if(cand.word === guestHack.round.answer){
+      cand.state = "correct"; el.classList.add("correct");
+      guestHack.round.locked = true;
+      ghLog("&gt; ACCESS GRANTED — " + guestHack.files[guestHack.roundIdx].file + ": " + guestHack.round.answer, "grant");
+      grantChime();
+      burst(24, $("ghTerminal"));
+      setTimeout(function(){
+        if(!guestHack || guestHack.done) return;
+        guestHack.roundIdx++;
+        if(guestHack.roundIdx < 5) ghStartRound();
+        else finishGuestHack(false);
+      }, reduced ? 400 : 1600);
+      return;
+    }
+    cand.state = "wrong"; el.classList.add("wrong");
+    guestHack.attempts--;
+    ghRenderAttempts();
+    var like = likeness(cand.word, guestHack.round.answer);
+    ghLog("&gt; Entry denied. Likeness=" + like + " of " + guestHack.round.answer.length, "deny");
+    denyBuzz();
+    if(guestHack.attempts <= 0){
+      guestHack.round.locked = true;
+      guestHack.lockouts++; guestHack.roundLockouts++;
+      ghLog("&gt; LOCKOUT — reshuffling words with a hint…", "warnlog");
+      setTimeout(function(){
+        if(!guestHack || guestHack.done) return;
+        var f = guestHack.files[guestHack.roundIdx];
+        var words = shuffle([guestHack.round.answer].concat(ghDecoysFor(guestHack.round.answer, f.bank, CANDIDATES - 1)));
+        guestHack.round.candidates = words.map(function(w){ return {word:w, state:"live"}; });
+        guestHack.attempts = 4;
+        ghRenderAttempts(); ghBuildLines(); ghSetPrompt("");
+        guestHack.round.locked = false;
+        ghLog("&gt; Hint: starts with \"" + guestHack.round.answer.charAt(0) + "\"" +
+          (guestHack.roundLockouts >= 2 ? " and ends with \"" + guestHack.round.answer.charAt(guestHack.round.answer.length - 1) + "\"" : "") + ".", "warnlog");
+      }, reduced ? 600 : 2200);
+    }
+  }
+  function ghUseBracket(place, el){
+    if(!guestHack || guestHack.done || !guestHack.round || guestHack.round.locked || place.used) return;
+    place.used = true; el.classList.add("used");
+    keyClick();
+    var duds = guestHack.round.candidates.filter(function(c){ return c.state === "live" && c.word !== guestHack.round.answer; });
+    if(guestHack.attempts < 4 && (duds.length === 0 || Math.random() < 0.5)){
+      guestHack.attempts = 4; ghRenderAttempts();
+      ghLog("&gt; Bracket " + esc(place.text) + ": attempts refilled to 4!", "grant");
+    } else if(duds.length){
+      var dud = duds[Math.floor(Math.random()*duds.length)];
+      dud.state = "removed"; if(dud.el) dud.el.classList.add("removed");
+      ghLog("&gt; Bracket " + esc(place.text) + ": removed dud " + dud.word + "!", "grant");
+    } else {
+      ghLog("&gt; Nothing left to remove!", "warnlog");
+    }
+  }
+  function finishGuestHack(skipped){
+    if(!guestHack || guestHack.done) return;
+    guestHack.done = true; guestHack.skipped = !!skipped;
+    $("ghBody").hidden = true;
+    $("ghDone").hidden = false;
+    $("ghDoneTitle").textContent = skipped ? "Skipped to the door!" : "You\u2019re through the door!";
+    $("ghDoneMsg").textContent = skipped
+      ? "No worries at all — hang tight while everyone meets up before the next cutscene."
+      : "Awesome job! Hang tight while the rest of the family finishes before the next cutscene.";
+    if(remoteGuestConn && remoteGuestConn.open){
+      try{ remoteGuestConn.send({type:"hack-done", skipped:!!skipped, guesses:guestHack.guesses, lockouts:guestHack.lockouts}); }catch(e){}
+    }
+    grantChime();
+  }
+  function startGuestHack(msg){
+    guestHack = {
+      answers: msg.answers || [],
+      customNames: msg.customNames || [],
+      files: msg.files || FILES,
+      roundIdx: 0, attempts: 4, round: null,
+      done: false, skipped: false, guesses: 0, lockouts: 0, roundLockouts: 0
+    };
+    $("ghTermLog").innerHTML = "";
+    $("ghBody").hidden = false;
+    $("ghDone").hidden = true;
+    $("ghDoneCount").textContent = "";
+    $("guestHack").hidden = false;
+    $("window").hidden = true;
+    ghStartRound();
+  }
+  function stopGuestHack(){
+    guestHack = null;
+    var gh = $("guestHack");
+    if(gh) gh.hidden = true;
+    if(remoteMode === "guest" && myJoined) $("window").hidden = false;
+  }
+  $("ghSkipRoundBtn").addEventListener("click", function(){
+    if(!guestHack || guestHack.done) return;
+    keyClick();
+    ghLog("&gt; Skipped " + guestHack.files[guestHack.roundIdx].file + ".", "warnlog");
+    guestHack.roundIdx++;
+    if(guestHack.roundIdx < 5) ghStartRound();
+    else finishGuestHack(true);
+  });
+  $("ghSkipAllBtn").addEventListener("click", function(){
+    if(!guestHack || guestHack.done) return;
+    keyClick();
+    finishGuestHack(true);
+  });
   function handleStoryReady(conn, msg){
     if(!storyBarrier || msg.id !== storyBarrier.id) return;
     storyBarrier.ready[conn.peer] = true;
@@ -3307,6 +4327,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ================= remote Jackbox-style play ================= */
   var remoteMode = null;            // null | "host" | "guest"
+  var PEER_OPTIONS = {
+    config: {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.google.com:19302" },
+        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:stun.cloudflare.com:3478" }
+      ]
+    }
+  };
   var remotePeer = null, remoteRoomId = "";
   var remoteConns = {};             // host: peerId -> DataConnection
   var remoteGuestConn = null;       // guest: connection to host
@@ -3335,7 +4365,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function currentActor(){
     if(!guests.length) return null;
     var st = activeStage();
-    if(st === "hack") return currentPlayer();
+    if(st === "hack") return soloMode ? null : currentPlayer();
     if(st === "battle") return battle ? guests[battle.turn % guests.length] : guests[0];
     if(st === "intro" || st === "cutscene" || st === "reveal")
       return guests[remoteActorIdx % guests.length];
@@ -3495,7 +4525,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("hostRemoteBtn").disabled = true;
     setHostStatus("Creating your room…");
     var peer;
-    try{ peer = new Peer(randomRoomId()); }
+    try{ peer = new Peer(randomRoomId(), PEER_OPTIONS); }
     catch(e){
       remoteMode = null; $("hostRemoteBtn").disabled = false;
       setHostStatus("Couldn't create a remote room on this device. Same-room play on this screen still works.", "err");
@@ -3586,12 +4616,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(msg.type === "join") handleJoin(conn, msg);
       else if(msg.type === "action") handleRemoteAction(conn, msg.action || {});
       else if(msg.type === "story-ready") handleStoryReady(conn, msg);
+      else if(msg.type === "hack-progress") handleHackProgress(conn, msg);
+      else if(msg.type === "hack-done") handleHackDone(conn, msg);
     });
     var drop = function(){
       if(remoteConns[conn.peer] === conn) delete remoteConns[conn.peer];
       var g = guests.filter(function(x){ return x.remoteId === conn.peer; })[0];
       if(g && g.online){
-        g.online = false; renderRoster(); updateRemoteBar(); updateReadyBar(); scheduleBroadcast();
+        g.online = false; renderRoster(); updateRemoteBar(); updateReadyBar(); updateSoloBar(); scheduleBroadcast();
         remoteToast(g.name + " disconnected — they can reconnect with the same name.");
       }
     };
@@ -3632,10 +4664,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{
       conn.send({type:"joined", name:guest.name, vote:guest.vote, partyCode:partyCode});
       conn.send(stateMessage());
+      if(storyBarrier){
+        conn.send({type:"story", id:storyBarrier.id, title:storyBarrier.title,
+          lines:storyBarrier.lines, doneLabel:storyBarrier.doneLabel});
+        var rgNow = onlineRemoteGuests();
+        var readyNow = rgNow.filter(function(x){ return !!storyBarrier.ready[x.remoteId]; }).length;
+        conn.send({type:"story-progress", id:storyBarrier.id, ready:readyNow, total:rgNow.length});
+      }
+      if(activeStage() === "hack"){
+        if(!soloProgress[conn.peer]) soloProgress[conn.peer] = {round:1, done:false, skipped:false, guesses:0, lockouts:0};
+        conn.send({
+          type:"hack-start",
+          answers:answers.slice(),
+          customNames:customNames.slice(),
+          files:FILES.map(function(f){ return {label:f.label, file:f.file, bank:f.bank, title:f.title, req:f.req}; })
+        });
+      }
     }catch(e){}
     lastSnapshotHtml = "";
     broadcastState(true);
     updateRemoteBar();
+    updateReadyBar();
+    updateSoloBar();
     beep(guest.vote === "boy" ? 740 : 988, .12, "triangle", .07);
     remoteToast(guest.name + " joined from their own device — Team " +
       (guest.vote === "boy" ? "Boy" : "Girl") + "!");
@@ -3677,6 +4727,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return deny("Not your turn yet — it's " + (actor ? actor.name + "'s" : "the host's") +
         " tap. Your screen unlocks when your name comes up.");
     if(el.disabled) return deny("Hold on — let this part finish, then tap when the button wakes up.");
+    if(action.id === "cutDialogue" || action.id === "eggWrap"){
+      var cn = $("cutNextBtn");
+      if(!cn || cn.disabled) return deny("Hold on — let this part finish, then tap when Next wakes up.");
+    }
     executingRemoteAction = true;
     try{ el.click(); }catch(e){}
     executingRemoteAction = false;
@@ -3704,6 +4758,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var link = $("roomCodeDisplay");
     link.select();
     var done = function(){ remoteToast("Room code copied — send it and the party code to your remote guests!"); };
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(link.value).then(done, function(){
+        try{ document.execCommand("copy"); done(); }catch(e){}
+      });
+    else { try{ document.execCommand("copy"); done(); }catch(e){} }
+  });
+  $("copyLinkBtn").addEventListener("click", function(){
+    var link = $("joinLinkDisplay");
+    if(!link || !link.value){ remoteToast("Start hosting first to get a shareable join link."); return; }
+    link.select();
+    var done = function(){ remoteToast("Join link copied — paste it into Messages or FaceTime chat!"); };
     if(navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(link.value).then(done, function(){
         try{ document.execCommand("copy"); done(); }catch(e){}
@@ -3758,7 +4823,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setGuestStatus("Connecting to the host's room…");
     if(remotePeer){ try{ remotePeer.destroy(); }catch(e){} remotePeer = null; }
     var peer;
-    try{ peer = new Peer(); }
+    try{ peer = new Peer(PEER_OPTIONS); }
     catch(e){ setGuestStatus("This browser couldn't start a peer connection. Try a current phone/iPad browser.", true); return; }
     remotePeer = peer;
     var guestOpenTimer = setTimeout(function(){
@@ -3857,6 +4922,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(soundOn) beep(msg.f, msg.d, msg.t, msg.v, msg.delay);
     } else if(msg.type === "kids"){
       kidsYell();
+    } else if(msg.type === "baby-giggle"){
+      babyGiggle();
     } else if(msg.type === "confetti"){
       if(msg.kind === "rain") rain(msg.n); else burst(msg.n);
     } else if(msg.type === "story"){
@@ -3869,6 +4936,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else if(msg.type === "story-end"){
       guestStoryData = null;
       renderGuestStory();
+    } else if(msg.type === "hack-start"){
+      startGuestHack(msg);
+    } else if(msg.type === "hack-summary"){
+      var dc = $("ghDoneCount");
+      if(dc) dc.textContent = "Finished: " + msg.done + " / " + msg.total + " remote players" + (msg.hostDone ? " · Host ready!" : "");
+    } else if(msg.type === "hack-end"){
+      stopGuestHack();
+    } else if(msg.type === "music"){
+      if(msg.mode === "nursery") startNurseryMusic();
+      else if(msg.mode === "professor") startProfessorMusic();
+      else if(msg.mode === "battle") startBattleMusic();
+      else if(msg.mode === "evolution") startEvolutionMusic();
+      else if(msg.mode === "evo-fanfare") playEvolutionFanfare();
+      else if(msg.mode === "route") startRouteMusic();
+      else if(msg.mode === "stop") stopBattleMusic();
     }
   }
   function morphNode(target, source){
@@ -3953,7 +5035,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var myTurn = !!(msg.actorRemoteId && remotePeer && msg.actorRemoteId === remotePeer.id);
     document.body.classList.toggle("my-turn", myTurn);
     if(!myTurn){
-      document.querySelectorAll("#turnReadyBtn, #termLines .tword, #termLines .tbracket, #battleMenu button, #paradeNextBtn, #celebrateBtn, #challengerBtn").forEach(function(el){
+      document.querySelectorAll("#turnReadyBtn, #termLines .tword, #termLines .tbracket, #battleMenu button, #skipBattleBtn, #profNextBtn, #profSkipBtn, #cutNextBtn, #cutSkipBtn, #paradeNextBtn, #celebrateBtn, #challengerBtn, #againBtn, #setupBtn").forEach(function(el){
         el.disabled = true;
       });
     }
